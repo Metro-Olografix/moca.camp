@@ -40,13 +40,14 @@ Il 16 novembre 2026 la regola "un solo file, tutto scritto a mano" è stata alle
 
 La pagina non carica nulla da terze parti: nessun tracker, nessun analytics, nessun CDN e nessun font remoto. Tutto ciò che serve, compresi i font in `static/fonts/`, vive nel repo. Anche questo vincolo vale per tutto il lavoro futuro.
 
+C'è una sola eccezione, decisa il 16 novembre 2026: la home carica lo script di hCaptcha da `js.hcaptcha.com`, perché il modulo di iscrizione di Keila richiede il captcha. Se un giorno il captcha venisse spento nelle impostazioni del form su Keila, lo script va tolto e il vincolo torna pieno.
+
 Il sito è in italiano e in inglese: la decisione è del 16 novembre 2026. L'italiano sta alla radice del dominio e resta la lingua di riferimento, mentre l'inglese sta sotto `/en/`. Le due versioni dicono le stesse cose; un contenuto nuovo nasce in italiano e la sua traduzione lo segue.
 
-Il modulo di iscrizione invia un POST con il campo `email` all'indirizzo configurato in `hugo.toml`, nel parametro `params.signup.endpoint`. Oggi il parametro è vuoto, quindi il modulo non invia nulla e mostra un messaggio che dice che le iscrizioni non sono ancora attive.
+Le iscrizioni agli avvisi le raccoglie Keila (keila.io). Il modulo della home è il form incorporabile di Keila, ridisegnato con lo stile del sito: un normale invio HTML, senza script nostri, verso l'indirizzo e la sitekey di hCaptcha scritti in `hugo.toml` (`params.signup`). La mail viaggia nel campo `contact[email]` e il campo trappola `h[url]` blocca i bot anche lato Keila. Dopo l'invio la persona vede la pagina di conferma di Keila, oppure la pagina impostata come Success URL nelle impostazioni del form.
 
 Decisioni ancora aperte:
 
-- Il servizio che riceverà le iscrizioni via mail non è stato scelto. Qualunque scelta dovrà rispettare il vincolo sulle terze parti, almeno per ciò che la pagina carica nel browser.
 - Dell'edizione 2028 sono decisi soltanto l'anno e la regione, l'Abruzzo. Date, luogo, biglietti e programma non esistono ancora.
 
 ## Brand Commitments

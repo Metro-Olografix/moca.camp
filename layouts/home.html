@@ -50,19 +50,21 @@
     </nav>
     <section class="finale" aria-labelledby="finale-titolo">
       <h2 class="finale__titolo" id="finale-titolo">{{ $signup.title }}</h2>
-      {{- /* The form's messages travel as data-msg-* attributes, read by home.js, so the script holds no copy */}}
-      <form class="avviso" method="post"{{ with site.Params.signup.endpoint }} action="{{ . }}"{{ end }} novalidate
-        data-msg-empty="{{ T "formEmpty" }}" data-msg-invalid="{{ T "formInvalid" }}" data-msg-closed="{{ T "formClosed" }}"
-        data-msg-sending="{{ T "formSending" }}" data-msg-done="{{ T "formDone" }}" data-msg-failed="{{ T "formFailed" }}">
+      {{- /* Keila's embeddable form (keila.io), restyled: a plain POST, no script of ours. Keila needs contact[email],
+             the h[url] honeypot (which it checks server side) and the hCaptcha response. The browser validates the address,
+             then Keila shows its confirmation page, or the Success URL set in the form's settings on Keila */}}
+      {{- with site.Params.signup }}
+      <form class="avviso" method="post" action="{{ .endpoint }}">
         <label for="avviso-mail">{{ $signup.label }}</label>
-        <div class="avviso__riga">
-          <input id="avviso-mail" name="email" type="email" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="{{ T "formPlaceholder" }}" aria-describedby="avviso-nota avviso-stato">
-          <input class="trappola" name="sito" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input id="avviso-mail" name="contact[email]" type="email" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="{{ T "formPlaceholder" }}" aria-describedby="avviso-nota">
+        <input class="trappola" name="h[url]" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="avviso__invio">
+          <div class="h-captcha avviso__captcha" data-sitekey="{{ .captchaSitekey }}" data-theme="light"></div>
           <button type="submit">{{ T "formButton" }}</button>
         </div>
-        <p class="avviso__stato" id="avviso-stato" role="status" aria-live="polite" tabindex="-1"></p>
         <p class="avviso__nota" id="avviso-nota">{{ $signup.note }}</p>
       </form>
+      {{- end }}
     </section>
     <p class="cenno" aria-hidden="true" data-more="{{ T "moreHint" }}">{{ T "scrollHint" }}</p>
   </div>
@@ -81,6 +83,8 @@
 </main>
 {{- /* GSAP (gsap.com, free standard licence) is vendored in static/vendor, never loaded from a CDN */}}
 <script src="{{ "vendor/gsap.min.js" | relURL }}"></script>
+{{- /* hCaptcha for the sign-up form: the only third-party script on the site, required by Keila while the captcha is on */}}
+<script src="https://js.hcaptcha.com/1/api.js?hl={{ site.Language.Lang }}" async defer></script>
 {{- $js := resources.Get "js/home.js" }}
 {{- if hugo.IsProduction }}{{ $js = $js | minify | fingerprint }}{{ end }}
 <script src="{{ $js.RelPermalink }}"{{ with $js.Data.Integrity }} integrity="{{ . }}"{{ end }}></script>

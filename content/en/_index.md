@@ -14,5 +14,5 @@ signup:
   year: 2028
   title: "2028. MOCA is back, still in Abruzzo"
   label: "Leave your email to get updates."
-  note: "Dates and venue are still to be decided. Your email stays with Metro Olografix and is only used for news about MOCA."
+  note: "We use Keila.io, an open-source service, only to send you news about MOCA."
 ---

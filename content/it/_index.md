@@ -14,5 +14,5 @@ signup:
   year: 2028
   title: "2028. Si torna, sempre in Abruzzo"
   label: "Lascia la tua mail per ricevere aggiornamenti."
-  note: "Date e luogo sono ancora da decidere. La mail resta a Metro Olografix e serve solo per le novità sul MOCA."
+  note: "Usiamo Keila.io, un servizio open source, solo per mandarti le novità sul MOCA."
 ---

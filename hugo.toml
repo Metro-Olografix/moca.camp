@@ -34,10 +34,12 @@ disableKinds = ["taxonomy", "term", "rss"]
   image = "og.jpg"
   olografix = "https://www.olografix.org/"
 
-  # URL that receives the POST of the updates sign-up form (field "email"), for every language.
-  # While empty, the form sends nothing and says that sign-ups are not open yet.
+  # Updates sign-up form, for every language: a Keila form (app.keila.io, project form settings).
+  # endpoint is the form's public URL; captchaSitekey is the hCaptcha site key from Keila's embed code
+  # (the form has "captcha required" on). Without the form these two values have no meaning.
   [params.signup]
-    endpoint = ""
+    endpoint = "https://app.keila.io/forms/nfrm_y9zL2GRL"
+    captchaSitekey = "a1c5fab7-71df-4ea4-af75-87a3d07c61de"
 
 # Header sections. "url" is an anchor of the home page: on the home page the link stays an anchor, which home.js turns
 # into a scene; on every other page it leads to the home page of the same language. The label comes from i18n

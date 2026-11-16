@@ -22,15 +22,9 @@ linkEditionSite = "Sito dell'edizione"
 linkPhotos = "Foto"
 linkAnniversaryPhotos = "Foto del ventennale"
 
-# Sign-up form. In formDone, %s is replaced by the email address
+# Sign-up form
 formButton = "Avvisami"
 formPlaceholder = "tu@esempio.org"
-formEmpty = "Scrivi la tua mail per ricevere gli aggiornamenti."
-formInvalid = "Questa mail non sembra valida: controlla e riprova."
-formClosed = "Le iscrizioni non sono ancora attive. Riprova tra qualche giorno."
-formSending = "Invio…"
-formDone = "Fatto. Scriveremo a %s quando ci sono novità sul MOCA."
-formFailed = "Non è stato possibile salvare la mail. Controlla la connessione e riprova."
 
 # 404
 notFoundTitle = "Pagina non trovata"

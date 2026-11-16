@@ -22,15 +22,9 @@ linkEditionSite = "Edition website"
 linkPhotos = "Photos"
 linkAnniversaryPhotos = "Anniversary photos"
 
-# Sign-up form. In formDone, %s is replaced by the email address
+# Sign-up form
 formButton = "Notify me"
 formPlaceholder = "you@example.org"
-formEmpty = "Enter your email to get updates."
-formInvalid = "This email doesn't look right: check it and try again."
-formClosed = "Sign-ups aren't open yet. Try again in a few days."
-formSending = "Sending…"
-formDone = "Done. We'll write to %s when there's news about MOCA."
-formFailed = "We couldn't save your email. Check your connection and try again."
 
 # 404
 notFoundTitle = "Page not found"

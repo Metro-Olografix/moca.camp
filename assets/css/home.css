@@ -73,24 +73,18 @@ html.js[data-fase="fine"]{background-color:var(--paglia)}
 .finale{max-width:34em;margin:8px 0 40px}
 .finale__titolo{margin:0 0 .45em;font-size:clamp(22px,2.4vw,34px);font-weight:500;line-height:1.15;letter-spacing:-.01em}
 .avviso label{display:block;margin-bottom:10px;font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--oliva)}
-.avviso__riga{display:flex;gap:8px;max-width:27em}
-.avviso input[type="email"]{flex:1 1 auto;min-width:0;height:46px;padding:0 12px;border:1px solid var(--nero);border-radius:0;background:transparent;color:var(--nero);caret-color:var(--nero);font-family:var(--mono);font-size:16px}
+.avviso input[type="email"]{display:block;width:100%;max-width:27em;height:46px;padding:0 12px;border:1px solid var(--nero);border-radius:0;background:transparent;color:var(--nero);caret-color:var(--nero);font-family:var(--mono);font-size:16px}
 .avviso input::placeholder{color:var(--oliva);opacity:.8}
 .avviso input[type="email"]:hover{background:var(--pesca-velo)}
 .avviso button{height:46px;padding:0 18px;border:1px solid var(--nero);border-radius:0;background:var(--nero);color:var(--paglia);font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.04em;white-space:nowrap;cursor:pointer}
 .avviso button:hover{background:var(--oliva);border-color:var(--oliva)}
 .avviso button:active{transform:translateY(1px)}
-.avviso button:disabled{opacity:.6;cursor:default;transform:none}
-.avviso__stato{margin-top:10px;font-family:var(--mono);font-size:13px;letter-spacing:.02em}
-.avviso__stato:empty{margin-top:0}
-.avviso__stato:focus{outline:none}
-/* la nota dice lo stato vero delle cose; un messaggio del modulo prende il suo posto, così il blocco non cambia altezza */
+/* the browser validates the address (Keila's form has no script of ours): a wrong one gets a heavier border once touched */
+.avviso input[type="email"]:user-invalid{border-width:2px}
+/* hCaptcha's checkbox (an iframe hCaptcha draws, 304×78 px) and the button share a row; on narrow screens the button wraps below */
+.avviso__invio{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:27em;margin-top:8px}
+.avviso__captcha{min-width:304px;min-height:78px}
 .avviso__nota{margin-top:10px;max-width:27em;font-size:14px;line-height:1.45;color:var(--oliva)}
-.avviso[data-stato] .avviso__nota{display:none}
-.avviso[data-stato="errore"] input[type="email"]{border-width:2px}
-.avviso[data-stato="errore"] .avviso__stato{font-weight:500}
-.avviso[data-stato="fatto"] label,.avviso[data-stato="fatto"] .avviso__riga{display:none}
-.avviso[data-stato="fatto"] .avviso__stato{margin-top:0;font-size:15px;font-weight:500}
 .trappola{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
 /* Stage fisso: la pagina è alta uno schermo e non scorre, le scene cambiano con i gesti (vedi lo script in fondo).
@@ -228,9 +222,19 @@ html.js{overflow:hidden;overscroll-behavior:none;touch-action:pinch-zoom}
   :root{--em:clamp(22px,8.2vw,34px);--ingr:1.45}
   .finale__titolo{font-size:21px}
   .avviso label{margin-bottom:8px}
-  .avviso__riga{gap:6px}
+  .avviso__invio{gap:6px}
   .avviso button{padding:0 14px}
   .avviso input[type="email"],.avviso button{height:44px}
+}
+/* 320 px phones: the captcha (fixed 304 px wide) is scaled down to fit inside the side margins */
+@media (max-width:350px){
+  .avviso__captcha{min-width:0;transform:scale(.9);transform-origin:0 0;width:274px;height:70px;min-height:0}
+}
+/* Desktop finale: Keila's form, with the hCaptcha checkbox, is taller than the room the poster leaves under the moka.
+ * The moka rises by exactly the overlap (block height + its bottom offset + 24 px of air − the 4.4em the poster keeps free),
+ * and not at all when there is none. --finale-h is measured by home.js, so it follows the captcha as it loads */
+@media (min-width:821px){
+  .js[data-fase="fine"] .moka svg,.js[data-fase="fine"] .moka canvas{transform:translateY(calc(-1 * max(0px, var(--finale-h,0px) + clamp(12px,2.4svh,30px) + 24px - 4.4em)))}
 }
 /* Schermi larghi ma bassi (telefono in orizzontale): la moka si accorcia e sale, così il blocco finale le sta sotto senza toccarla */
 @media (min-width:821px) and (max-height:480px){
