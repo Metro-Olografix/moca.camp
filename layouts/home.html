@@ -1,0 +1,83 @@
+{{ define "main" }}
+{{- /* Class names and data-* attributes below are the contract with home.css and home.js: keep them as they are */ -}}
+{{- $intro := .Params.intro -}}
+{{- $signup := .Params.signup -}}
+{{- $stops := hugo.Data.history -}}
+{{- $lastScene := add (len $intro) (len $stops) -}}
+{{- $shortYear := substr (string $signup.year) 2 -}}
+<div class="fondo" aria-hidden="true"><i></i></div>
+{{ partial "header.html" . }}
+<main class="pista">
+  <h1 class="sr">moca//{{ $shortYear }}, Metro Olografix Camp {{ $signup.year }}</h1>
+  {{- /* One marker per scene: they are the story's anchors, and --i is the scene index (intro scenes come before the timeline) */}}
+  <span class="segno" id="intro" style="--i:0"></span>
+  {{- range $k, $stop := $stops }}
+  <span class="segno" id="{{ $stop.year }}" style="--i:{{ add (len $intro) $k }}"></span>
+  {{- end }}
+  <span class="segno" id="{{ $signup.year }}" style="--i:{{ $lastScene }}"></span>
+<div class="palco">
+  {{- /* Edition photos: static/foto/*.webp are already reduced to dark ink with shadows as transparency (see the comment above .foto in assets/css/home.css) */}}
+  <div class="sfondo" aria-hidden="true"></div>
+  <div class="racconto">
+    <div class="racconto__in">
+      {{- range $intro }}
+      <p class="battuta">{{ with .eyebrow }}<small>{{ . }}</small>{{ end }}{{ .text | safeHTML }}</p>
+      {{- end }}
+      <section class="cronaca" aria-label="La storia, anno per anno">
+        <div class="anno" aria-hidden="true">
+          {{- range seq 4 }}
+          <span class="cifra"><span class="nastro"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span>{{ if le . 2 }}<i class="barra">/</i>{{ end }}</span>
+          {{- end }}
+        </div>
+        <ol class="tappe">
+          {{- range $stops }}
+          <li class="tappa" data-anno="{{ .year }}"{{ with .photo }} data-foto="{{ . | relURL }}"{{ end }}><time datetime="{{ .year }}">{{ .year }}</time>
+            <p class="tappa__testo">{{ .text }}</p>
+            <p class="tappa__meta">{{ .meta }}</p>
+            {{- with .links }}
+            <p class="tappa__foto">{{ range . }}<a href="{{ .url }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}</p>
+            {{- end }}</li>
+          {{- end }}
+        </ol>
+      </section>
+    </div>
+    <nav class="righello" aria-label="Anni">
+      {{- range $stops }}
+      <a href="#{{ .year }}">{{ .year }}</a>
+      {{- end }}
+      <a href="#{{ $signup.year }}">{{ $signup.year }}</a>
+    </nav>
+    <section class="finale" aria-labelledby="finale-titolo">
+      <h2 class="finale__titolo" id="finale-titolo">{{ $signup.title }}</h2>
+      <form class="avviso" method="post"{{ with site.Params.signup.endpoint }} action="{{ . }}"{{ end }} novalidate>
+        <label for="avviso-mail">{{ $signup.label }}</label>
+        <div class="avviso__riga">
+          <input id="avviso-mail" name="email" type="email" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="tu@esempio.org" aria-describedby="avviso-nota avviso-stato">
+          <input class="trappola" name="sito" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit">Avvisami</button>
+        </div>
+        <p class="avviso__stato" id="avviso-stato" role="status" aria-live="polite" tabindex="-1"></p>
+        <p class="avviso__nota" id="avviso-nota">{{ $signup.note }}</p>
+      </form>
+    </section>
+    <p class="cenno" aria-hidden="true">scorri</p>
+  </div>
+<div class="schermo">
+  <figure class="moka">
+{{ partial "home/moka.html" . }}
+  </figure>
+  <div class="marchio">
+    <div class="marchio__punti" aria-hidden="true"></div>
+    <p class="marchio__nome firma" aria-hidden="true"><b>moca</b><span class="marchio__28">//{{ $shortYear }}</span></p>
+    <p class="marchio__sito"><a href="{{ site.Params.olografix }}">olografix.org</a></p>
+    <div class="marchio__punti marchio__punti--basso" aria-hidden="true"></div>
+  </div>
+</div>
+</div>
+</main>
+{{- /* GSAP (gsap.com, free standard licence) is vendored in static/vendor, never loaded from a CDN */}}
+<script src="{{ "vendor/gsap.min.js" | relURL }}"></script>
+{{- $js := resources.Get "js/home.js" }}
+{{- if hugo.IsProduction }}{{ $js = $js | minify | fingerprint }}{{ end }}
+<script src="{{ $js.RelPermalink }}"{{ with $js.Data.Integrity }} integrity="{{ . }}"{{ end }}></script>
+{{ end }}

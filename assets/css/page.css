@@ -1,0 +1,44 @@
+/* Content pages (code of conduct, logistics, FAQ…). They scroll normally on the paper background of the no-JavaScript
+ * version, defined in base.css; they have no scenes, so they never get the "js" class */
+body{display:flex;flex-direction:column;min-height:100svh}
+
+.page{flex:1 0 auto;width:100%;max-width:1360px;margin:0 auto;padding:clamp(32px,8svh,96px) var(--margine) 72px}
+.page__eyebrow{margin-bottom:1.1em;font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--oliva)}
+.page__title{max-width:16em;margin:0 0 .8em;font-size:clamp(34px,4.4vw,64px);font-weight:500;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+
+/* Long-form text: a narrow column, inner headings in the style of the home statements, lists bulleted with the moka's dots */
+.prose{max-width:38em;font-size:18px;line-height:1.6}
+.prose>*+*{margin-top:1em}
+.prose h2{margin-top:2.2em;font-size:clamp(22px,2.4vw,30px);font-weight:500;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+.prose h3{margin-top:2em;font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.04em}
+.prose h2+*,.prose h3+*{margin-top:.6em}
+.prose ul{padding-left:1.4em}
+.prose ul>li{position:relative}
+.prose ul>li::before{content:"";position:absolute;left:-1.15em;top:.66em;width:5px;height:5px;background:var(--punto)}
+.prose ol{padding-left:1.7em;list-style:decimal}
+.prose ol>li::marker{font-family:var(--mono);font-size:.85em;color:var(--oliva)}
+.prose li+li{margin-top:.4em}
+.prose strong{font-weight:600}
+.prose code{font-family:var(--mono);font-size:.88em}
+.prose pre{overflow-x:auto;padding:16px;border:1px solid var(--nero);font-family:var(--mono);font-size:14px;line-height:1.5}
+.prose pre code{font-size:inherit}
+.prose blockquote{margin-left:0;margin-right:0;padding-left:1em;border-left:2px solid var(--nero)}
+.prose hr{height:0;border:0;border-top:1px solid var(--nero)}
+.prose img{display:block;max-width:100%;height:auto}
+
+/* Section index: one entry per page */
+.page-index{max-width:38em;margin-top:clamp(24px,4svh,40px);border-top:1px solid var(--nero)}
+.page-index li{padding:18px 0;border-bottom:1px solid var(--nero)}
+.page-index a{font-size:clamp(20px,2.2vw,28px);font-weight:500;line-height:1.2}
+.page-index p{margin-top:.4em;color:var(--oliva)}
+
+/* Footer */
+.footer{font-family:var(--mono);font-size:13px;letter-spacing:.04em}
+.footer__in{max-width:1360px;margin:0 auto;padding:24px var(--margine) 32px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.footer a{display:inline-block;padding:14px 0;color:var(--oliva);text-decoration:none}
+.footer a:hover,.footer a:focus-visible{color:var(--nero);text-decoration:underline}
+.footer a.firma{font-family:var(--sans);font-size:17px;color:var(--nero)}
+
+@media (max-width:600px){
+  .prose{font-size:17px}
+}

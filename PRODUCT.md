@@ -20,7 +20,7 @@ Ne segue che la pagina non può dare nulla per scontato, ma nemmeno spiegare tro
 
 moca.camp è il sito di moca//28, la prossima edizione del MOCA (Metro Olografix Camp), l'hacker camp organizzato dall'associazione Metro Olografix di Pescara.
 
-Oggi il sito fa tre cose: dice che cos'è il MOCA, ne ripercorre la storia dal 1994 al 2024 e raccoglie le mail di chi vuole essere avvisato quando ci saranno novità sul 2028. Il successo, in questa fase, è che una persona capisca che cos'è il camp e lasci la propria mail.
+Oggi la home fa tre cose: dice che cos'è il MOCA, ne ripercorre la storia dal 1994 al 2024 e raccoglie le mail di chi vuole essere avvisato quando ci saranno novità sul 2028. Il successo, in questa fase, è che una persona capisca che cos'è il camp e lasci la propria mail.
 
 ## Positioning
 
@@ -34,13 +34,13 @@ Il sito vive accanto a olografix.org, il sito dell'associazione, che ospita le g
 
 ## Capabilities and Constraints
 
-Il sito è statico e senza build step: `index.html` contiene HTML, CSS e JavaScript, ed è pubblicato così com'è sul dominio moca.camp (file `CNAME`). Questo vincolo vale per tutto il lavoro futuro.
+Il sito è statico e generato con Hugo. Il 16 novembre 2026 si è scelto di passare dal file unico `index.html` a Hugo, perché il sito dovrà ospitare tutti i contenuti del camp (programma, logistica, codice di condotta e simili), come faceva moca2024.olografix.org. Hugo è lo stesso strumento che usa olografix.org. La build gira su GitHub Actions a ogni push su `main` e pubblica la cartella `public/` su GitHub Pages, sul dominio moca.camp (file `static/CNAME`). Il risultato resta un insieme di file statici: nessun server, nessun database, niente che debba girare dopo la pubblicazione.
 
-Il 16 novembre 2026 la regola "un solo file, tutto scritto a mano" è stata allentata di proposito: quello che una libreria matura fa già meglio non si riscrive. Le librerie si copiano nel repo, in `vendor/`, e non si caricano mai da un CDN. Oggi ci sono GSAP e ScrollTrigger (versione 3.15.1, licenza standard gratuita di gsap.com), che legano le scene allo scorrimento.
+Il 16 novembre 2026 la regola "un solo file, tutto scritto a mano" è stata allentata di proposito: quello che una libreria matura fa già meglio non si riscrive. Le librerie si copiano nel repo, in `static/vendor/`, e non si caricano mai da un CDN. Oggi la home carica GSAP (versione 3.15.1, licenza standard gratuita di gsap.com), che muove le scene.
 
-La pagina non carica nulla da terze parti: nessun tracker, nessun analytics, nessun CDN e nessun font remoto. Tutto ciò che serve, compresi i font in `fonts/`, vive nel repo. Anche questo vincolo vale per tutto il lavoro futuro.
+La pagina non carica nulla da terze parti: nessun tracker, nessun analytics, nessun CDN e nessun font remoto. Tutto ciò che serve, compresi i font in `static/fonts/`, vive nel repo. Anche questo vincolo vale per tutto il lavoro futuro.
 
-Il modulo di iscrizione invia un POST con il campo `email` a un indirizzo configurato nella costante `ENDPOINT` di `index.html`. Oggi la costante è vuota, quindi il modulo non invia nulla e mostra un messaggio che dice che le iscrizioni non sono ancora attive.
+Il modulo di iscrizione invia un POST con il campo `email` all'indirizzo configurato in `hugo.toml`, nel parametro `params.signup.endpoint`. Oggi il parametro è vuoto, quindi il modulo non invia nulla e mostra un messaggio che dice che le iscrizioni non sono ancora attive.
 
 Decisioni ancora aperte:
 
@@ -62,10 +62,10 @@ Il testo attuale della pagina usa frasi brevi e asciutte, con un filo di ironia 
 
 ## Evidence on Hand
 
-- La cronologia dal 1994 al 2024, con luoghi e date, è scritta in `index.html`.
-- Le fotografie delle edizioni 2004, 2008, 2012, 2014, 2016 e 2024 sono in `foto/`, una per anno.
+- La cronologia dal 1994 al 2024, con luoghi e date, è scritta in `data/history.yaml`.
+- Le fotografie delle edizioni 2004, 2008, 2012, 2014, 2016 e 2024 sono in `static/foto/`, una per anno.
 - Le gallerie complete di ogni edizione sono su olografix.org, ai link già presenti nella pagina.
-- L'immagine per le anteprime social è `og.jpg`.
+- L'immagine per le anteprime social è `static/og.jpg`.
 
 Non esistono, e quindi non vanno inventati: date e luogo del 2028, prezzi, programma, interventi in programma, numeri di presenze, sponsor, testimonianze e citazioni della stampa.
 
@@ -75,4 +75,4 @@ Non esistono, e quindi non vanno inventati: date e luogo del 2028, prezzi, progr
 2. La storia è la prova. Trent'anni di edizioni documentate convincono più di qualunque aggettivo.
 3. Chi torna e chi arriva per la prima volta leggono la stessa pagina, e la pagina deve far sentire a casa entrambe le persone.
 4. Il sito non chiede a chi lo visita più di quanto serve: una mail, e niente che segua la persona altrove.
-5. Il sito deve poter restare online per anni senza manutenzione, quindi resta un file che si apre e funziona.
+5. Il sito deve poter restare online per anni senza manutenzione. Per questo la build produce soltanto file statici, e la versione di Hugo è fissata nel workflow di deploy.

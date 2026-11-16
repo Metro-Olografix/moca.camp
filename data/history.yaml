@@ -1,0 +1,63 @@
+# The home page timeline, one stop per year. Each stop becomes a scene of the story, an anchor (#year)
+# and a dot on the year ruler. "photo" is optional: prepare it as described in assets/css/home.css, above .foto.
+- year: 1994
+  text: "L'Italian Crackdown sequestra circa duecento BBS. A Pescara nasce Metro Olografix."
+  meta: "Pescara · l'associazione"
+
+- year: 2004
+  text: "Dieci anni dopo, il primo MOCA."
+  meta: "Stadio ex Gesuiti · Pescara"
+  photo: foto/2004.webp
+  links:
+    - label: "Sito dell'edizione"
+      url: https://moca2004.olografix.org/
+    - label: Foto
+      url: https://www.olografix.org/photogallery/moca-2004/
+
+- year: 2008
+  text: "Il campo trova casa nel Parco ex Caserma Di Cocco."
+  meta: Pescara
+  photo: foto/2008.webp
+  links:
+    - label: "Sito dell'edizione"
+      url: https://moca2008.olografix.org/
+    - label: Foto
+      url: https://www.olografix.org/photogallery/moca-2008/
+
+- year: 2012
+  text: "Terza edizione, stesso parco."
+  meta: "Parco ex Caserma Di Cocco · Pescara"
+  photo: foto/2012.webp
+  links:
+    - label: "Sito dell'edizione"
+      url: https://moca2012.olografix.org/
+    - label: Foto
+      url: https://www.olografix.org/photogallery/moca-2012/
+
+- year: 2014
+  text: "Vent'anni di Metro Olografix: due giorni di incontri, a ingresso libero."
+  meta: "6–7 dicembre · il ventennale"
+  photo: foto/2014.webp
+  links:
+    - label: "Foto del ventennale"
+      url: https://www.olografix.org/photogallery/mo20-2014/
+
+- year: 2016
+  text: "Quarta edizione, ancora al Parco ex Caserma Di Cocco."
+  meta: Pescara
+  photo: foto/2016.webp
+  links:
+    - label: "Sito dell'edizione"
+      url: https://moca2016.olografix.org/
+    - label: Foto
+      url: https://www.olografix.org/photogallery/moca-2016/
+
+- year: 2024
+  text: "Back to the r00t. Il MOCA torna dopo otto anni, dedicato a manray."
+  meta: "13–15 settembre · Camping Torre di Cerrano, Pineto"
+  photo: foto/2024.webp
+  links:
+    - label: "Sito dell'edizione"
+      url: https://moca2024.olografix.org/
+    - label: Foto
+      url: https://www.olografix.org/photogallery/moca-2024/

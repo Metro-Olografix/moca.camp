@@ -1,0 +1,14 @@
+{{- /* On the home page the links are anchors (#intro, #1994…) that home.js turns into scenes; elsewhere they lead to the home page */ -}}
+{{- $isHome := .IsHome -}}
+{{- $year := site.Home.Params.signup.year -}}
+<header class="testa">
+  <div class="testa__in">
+    <a class="testa__marca firma" href="{{ if $isHome }}#intro{{ else }}{{ "/" | relURL }}{{ end }}" aria-label="moca 28, torna all'inizio"><b>moca</b>//28</a>
+    <nav class="testa__nav" aria-label="Sezioni">
+      {{- range site.Menus.main }}
+      <a href="{{ if $isHome }}{{ strings.TrimPrefix "/" .URL }}{{ else }}{{ .URL | relURL }}{{ end }}"{{ if $isHome }}{{ with .Params.phase }} data-fase="{{ . }}"{{ end }}{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+    <a class="testa__fuori" href="{{ if not $isHome }}{{ "/" | relURL }}{{ end }}#{{ $year }}">Avvisami</a>
+  </div>
+</header>
