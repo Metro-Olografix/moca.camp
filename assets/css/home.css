@@ -71,7 +71,7 @@ html.js[data-fase="fine"]{background-color:var(--paglia)}
 
 /* Finale: conferma e iscrizione agli avvisi */
 .finale{max-width:34em;margin:8px 0 40px}
-.finale__titolo{margin:0 0 .45em;font-size:clamp(22px,2.4vw,34px);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+.finale__titolo{margin:0 0 .45em;font-size:clamp(22px,2.4vw,34px);font-weight:500;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
 .avviso label{display:block;margin-bottom:10px;font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--oliva)}
 .avviso input[type="email"]{display:block;width:100%;max-width:27em;height:46px;padding:0 12px;border:1px solid var(--nero);border-radius:0;background:transparent;color:var(--nero);caret-color:var(--nero);font-family:var(--mono);font-size:16px}
 .avviso input::placeholder{color:var(--oliva);opacity:.8}

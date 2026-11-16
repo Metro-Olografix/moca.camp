@@ -3,16 +3,16 @@
 # Text fields have one value per language code (it, en). Link labels come from i18n (key = "kind").
 - year: 1994
   text:
-    it: "L'Italian Crackdown sequestra circa duecento BBS. A Pescara nasce Metro Olografix."
-    en: "The Italian Crackdown seizes some two hundred BBSes. In Pescara, Metro Olografix is born."
+    it: "L'Italian Crackdown sequestra circa duecento BBS. A Pescara nasce Metro Olografix"
+    en: "The Italian Crackdown seizes some two hundred BBSes. In Pescara, Metro Olografix is born"
   meta:
     it: "Pescara · l'associazione"
     en: "Pescara · the association"
 
 - year: 2004
   text:
-    it: "Dieci anni dopo, il primo MOCA."
-    en: "Ten years later, the first MOCA."
+    it: "Dieci anni dopo, il primo MOCA"
+    en: "Ten years later, the first MOCA"
   meta:
     it: "Stadio ex Gesuiti · Pescara"
     en: "Stadio ex Gesuiti · Pescara"
@@ -25,8 +25,8 @@
 
 - year: 2008
   text:
-    it: "Il campo trova casa nel Parco ex Caserma Di Cocco."
-    en: "The camp finds a home in the Parco ex Caserma Di Cocco."
+    it: "Il campo trova casa nel Parco ex Caserma Di Cocco"
+    en: "The camp finds a home in the Parco ex Caserma Di Cocco"
   meta:
     it: Pescara
     en: Pescara
@@ -39,8 +39,8 @@
 
 - year: 2012
   text:
-    it: "Terza edizione, stesso parco."
-    en: "Third edition, same park."
+    it: "Terza edizione, stesso parco"
+    en: "Third edition, same park"
   meta:
     it: "Parco ex Caserma Di Cocco · Pescara"
     en: "Parco ex Caserma Di Cocco · Pescara"
@@ -53,8 +53,8 @@
 
 - year: 2014
   text:
-    it: "Vent'anni di Metro Olografix: due giorni di incontri, a ingresso libero."
-    en: "Twenty years of Metro Olografix: two days of talks, free entry."
+    it: "Vent'anni di Metro Olografix: due giorni di incontri, a ingresso libero"
+    en: "Twenty years of Metro Olografix: two days of talks, free entry"
   meta:
     it: "6–7 dicembre · il ventennale"
     en: "6–7 December · the twentieth anniversary"
@@ -65,8 +65,8 @@
 
 - year: 2016
   text:
-    it: "Quarta edizione, ancora al Parco ex Caserma Di Cocco."
-    en: "Fourth edition, once again at the Parco ex Caserma Di Cocco."
+    it: "Quarta edizione, ancora al Parco ex Caserma Di Cocco"
+    en: "Fourth edition, once again at the Parco ex Caserma Di Cocco"
   meta:
     it: Pescara
     en: Pescara
@@ -79,8 +79,8 @@
 
 - year: 2024
   text:
-    it: "Back to the r00t. Il MOCA torna dopo otto anni, dedicato a manray."
-    en: "Back to the r00t. MOCA returns after eight years, dedicated to manray."
+    it: "Back to the r00t. Il MOCA torna dopo otto anni, dedicato a manray"
+    en: "Back to the r00t. MOCA returns after eight years, dedicated to manray"
   meta:
     it: "13–15 settembre · Camping Torre di Cerrano, Pineto"
     en: "13–15 September · Camping Torre di Cerrano, Pineto"

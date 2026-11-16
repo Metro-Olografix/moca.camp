@@ -19,7 +19,7 @@ disableKinds = ["taxonomy", "term", "rss"]
     weight = 1
     contentDir = "content/it"
     [languages.it.params]
-      description = "moca//28, il più antico hacker camp italiano, torna nel 2028. Sempre in Abruzzo."
+      description = "moca//28: l'hacker camp di Metro Olografix, il più antico d'Italia, torna nel 2028. In Abruzzo, come sempre."
       imageAlt = "moca//28, una moka fatta di punti"
   [languages.en]
     locale = "en-US"
@@ -27,7 +27,7 @@ disableKinds = ["taxonomy", "term", "rss"]
     weight = 2
     contentDir = "content/en"
     [languages.en.params]
-      description = "moca//28, Italy's oldest hacker camp, is back in 2028. Still in Abruzzo."
+      description = "moca//28: Metro Olografix's hacker camp, the oldest in Italy, is back in 2028. In Abruzzo, as always."
       imageAlt = "moca//28, a moka pot made of dots"
 
 [params]

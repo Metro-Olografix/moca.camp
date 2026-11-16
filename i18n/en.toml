@@ -28,6 +28,6 @@ formPlaceholder = "you@example.org"
 
 # 404
 notFoundTitle = "Page not found"
-notFoundHeading = "This page doesn't exist."
+notFoundHeading = "This page doesn't exist"
 notFoundText = "The address may be wrong, or the page may have moved."
 notFoundLink = "Back to the camp page"

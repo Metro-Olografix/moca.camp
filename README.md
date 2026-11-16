@@ -42,7 +42,7 @@ Una parola nuova dell'interfaccia va aggiunta in entrambi i file di `i18n/`.
 
 ## Anteprima social e favicon
 
-`static/og.jpg` e le favicon non si disegnano a mano: le genera `scripts/brand-assets.sh` partendo dal sito stesso. L'anteprima è una foto del poster finale della home, scattata con Chromium da una build nell'ambiente `og`; le favicon sono la moka della home ridotta a pixel. Quando cambia il design della home si rilancia lo script e si fa commit dei file aggiornati. Servono Hugo, Python 3, Chromium e ImageMagick 7.
+`static/og.jpg` e le favicon le genera `scripts/brand-assets.sh` partendo dal sito stesso, quindi non vanno modificate a mano. L'anteprima è una foto del poster finale della home, scattata con Chromium da una build nell'ambiente `og`; le favicon sono la moka della home ridotta a pixel. Quando cambia il design della home si rilancia lo script e si fa commit dei file aggiornati. Servono Hugo, Python 3, Chromium e ImageMagick 7.
 
 ## Bozze
 

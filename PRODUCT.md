@@ -8,7 +8,7 @@ web
 
 ## Users
 
-La pagina parla alla pari a due pubblici, e nessuno viene prima dell'altro.
+La pagina parla alla pari a due pubblici.
 
 Il primo è chi ha già vissuto un MOCA: la comunità di Metro Olografix e chi ha partecipato alle edizioni passate. Queste persone riconoscono nomi, luoghi e riferimenti, e arrivano sul sito per sapere quando e dove si torna.
 
@@ -28,13 +28,13 @@ Il MOCA si presenta come il più antico hacker camp italiano. La sua storia è d
 
 ## Operating Context
 
-Il camp dura tre giorni, si vive in campeggio e torna all'incirca ogni quattro anni. Chi sa una cosa la spiega, e le persone che si conoscono per nickname si incontrano di persona.
+Il camp si vive in campeggio e torna all'incirca ogni quattro anni. Le edizioni passate duravano tre giorni. Chi sa una cosa la spiega, e le persone che si conoscono per nickname si incontrano di persona.
 
 Il sito vive accanto a olografix.org, il sito dell'associazione, che ospita le gallerie fotografiche di ogni edizione e a cui la pagina rimanda.
 
 ## Capabilities and Constraints
 
-Il sito è statico e generato con Hugo. Il 16 novembre 2026 si è scelto di passare dal file unico `index.html` a Hugo, perché il sito dovrà ospitare tutti i contenuti del camp (programma, logistica, codice di condotta e simili), come faceva moca2024.olografix.org. Hugo è lo stesso strumento che usa olografix.org. La build gira su GitHub Actions a ogni push su `main` e pubblica la cartella `public/` su GitHub Pages, sul dominio moca.camp (file `static/CNAME`). Il risultato resta un insieme di file statici: nessun server, nessun database, niente che debba girare dopo la pubblicazione.
+Il sito è statico e generato con Hugo. Il 16 novembre 2026 si è scelto di passare dal file unico `index.html` a Hugo, perché il sito dovrà ospitare tutti i contenuti del camp (programma, logistica, codice di condotta e simili), come faceva moca2024.olografix.org. Hugo è lo stesso strumento che usa olografix.org. La build gira su GitHub Actions a ogni push su `main` e pubblica la cartella `public/` su GitHub Pages, sul dominio moca.camp (file `static/CNAME`). Il risultato resta un insieme di file statici, senza server né database da tenere in funzione dopo la pubblicazione.
 
 Il 16 novembre 2026 la regola "un solo file, tutto scritto a mano" è stata allentata di proposito: quello che una libreria matura fa già meglio non si riscrive. Le librerie si copiano nel repo, in `static/vendor/`, e non si caricano mai da un CDN. Oggi la home carica GSAP (versione 3.15.1, licenza standard gratuita di gsap.com), che muove le scene.
 
@@ -49,6 +49,7 @@ Le iscrizioni agli avvisi le raccoglie Keila (keila.io). Il modulo della home è
 Decisioni ancora aperte:
 
 - Dell'edizione 2028 sono decisi soltanto l'anno e la regione, l'Abruzzo. Date, luogo, biglietti e programma non esistono ancora.
+- Anche la durata del 2028 è aperta (si valuta di arrivare a cinque giorni), e così i temi: il sito non indica né un numero di giorni né un elenco di argomenti.
 
 ## Brand Commitments
 
@@ -59,6 +60,8 @@ Il MOCA si è sempre tenuto in Abruzzo, tra Pescara e Pineto. Il testo non deve 
 L'edizione 2024 si chiamava "Back to the r00t" ed era dedicata a manray: sono fatti storici e si riportano così come sono.
 
 Il testo usa un linguaggio neutro rispetto al genere: niente maschile generico riferito alle persone. Si preferiscono "chi", "le persone", i nomi collettivi e i sostantivi astratti ("chi ha curiosità" invece di "chi è curioso", "tre giorni di campeggio" invece di "tre giorni accampati"). Vale per la pagina, per i messaggi del modulo e per i documenti del progetto. In inglese la stessa regola si applica con le forme dell'inglese: "you", "people", il "they" singolare, mai "guys".
+
+I testi in evidenza (battute della home, titoli, tappe della storia, frasi singole) non chiudono con il punto; i paragrafi e le note sì.
 
 Il testo attuale della pagina usa frasi brevi e asciutte, con un filo di ironia ("Torna ogni quattro anni. Più o meno."). È il tono osservato nella pagina e non è stato discusso come vincolo esplicito.
 
@@ -74,7 +77,7 @@ Non esistono, e quindi non vanno inventati: date e luogo del 2028, prezzi, progr
 ## Product Principles
 
 1. La pagina dice soltanto ciò che è vero oggi. Sul 2028 esistono un anno e una regione, e il sito non lascia intendere nient'altro.
-2. La storia è la prova. Trent'anni di edizioni documentate convincono più di qualunque aggettivo.
+2. Trent'anni di edizioni documentate convincono più di qualunque aggettivo: il sito usa la storia come prova.
 3. Chi torna e chi arriva per la prima volta leggono la stessa pagina, e la pagina deve far sentire a casa entrambe le persone.
 4. Il sito non chiede a chi lo visita più di quanto serve: una mail, e niente che segua la persona altrove.
 5. Il sito deve poter restare online per anni senza manutenzione. Per questo la build produce soltanto file statici, e la versione di Hugo è fissata nel workflow di deploy.
