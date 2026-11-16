@@ -94,10 +94,6 @@ html.js{overflow:hidden;overscroll-behavior:none;touch-action:pinch-zoom}
 .js .pista{position:relative;height:100svh}
 /* i segni restano come ancore (#1994, #2028…) ma stanno tutti in cima: il browser non ha niente da scorrere quando apre un'ancora */
 .js .segno{position:absolute;left:0;top:0;width:1px;height:1px}
-/* prove sul dispositivo: ?senza=foto,moka,grana,cifre spegne un effetto alla volta per capire quale pesa */
-.senza-grana .fondo{display:none}
-.senza-cifre .cifra{-webkit-mask:none;mask:none}
-.senza-moka .moka{visibility:hidden}
 .js .palco{position:sticky;top:0;height:100svh;overflow:clip}
 .js .schermo{height:100svh}
 .js .racconto{position:absolute;inset:0;z-index:2;padding-top:0;pointer-events:none}
@@ -191,7 +187,7 @@ html.js{overflow:hidden;overscroll-behavior:none;touch-action:pinch-zoom}
 .js:not([data-fase="fine"]) .finale{opacity:0;pointer-events:none;transform:translateY(18px);transition-delay:0s}
 .js[data-fase="fine"] .finale{transition-delay:var(--rit-finale)}
 
-/* La moka è disegnata su un canvas: i punti che si accendono, il vapore e le meteore sul contorno sono centinaia di piccoli
+/* La moka è disegnata su un canvas: i punti che si accendono, le bolle e il vapore sono centinaia di piccoli
  * movimenti, e come elementi SVG animati dal CSS sui telefoni andavano a scatti. Lo script legge i punti dall'SVG, che resta
  * nella pagina come versione senza JavaScript, e li ridisegna a ogni fotogramma solo mentre qualcosa si muove */
 .moka.tela svg{display:none}

@@ -50,8 +50,6 @@
   var radice=document.documentElement;
   // senza GSAP la pagina torna alla versione senza JavaScript, che si legge tutta
   if(!window.gsap){ radice.className=''; return; }
-  var senza=((location.search.match(/senza=([^&]*)/)||[])[1]||'').split(',');
-  senza.forEach(function(k){ if(k) radice.classList.add('senza-'+k); });
   var battute=[].slice.call(document.querySelectorAll('.battuta'));
   var tappe=[].slice.call(document.querySelectorAll('.tappa'));
   var scene=battute.concat(tappe);            // l'ultimo passo, oltre le scene, è il poster
@@ -84,28 +82,99 @@
   function leggi(sel){
     return [].map.call(svg.querySelectorAll(sel),function(r){
       var w=+r.getAttribute('width');
-      return {x:+r.getAttribute('x')+w/2, y:+r.getAttribute('y')+w/2, w:w, v:0, t:0};
+      // f, age, amp, last: the dot's flash while a bubble passes through it (see the boil below)
+      return {x:+r.getAttribute('x')+w/2, y:+r.getAttribute('y')+w/2, w:w, v:0, t:0, f:0, age:-1, amp:0, last:-9};
     });
   }
   var corpo=leggi('.corpo rect'), fumo=leggi('.vapore rect');
+  // the dots sit on a 20-unit grid: a bubble climbs from a dot to one of the three above it
+  var grid={};
+  corpo.forEach(function(p){ p.col=Math.round(p.x/20); p.row=Math.round(p.y/20); grid[p.col+','+p.row]=p; });
+  // the flame: the two bottom rows of the boiler stay lit in every scene, so the moka is there from the very first one.
+  // The intro's bubbles start from it, and the story fills the moka above it
+  var fondoRiga=Math.max.apply(null,corpo.map(function(p){ return p.row; }));
+  var fiamma=corpo.filter(function(p){ return p.row>=fondoRiga-1; });
+  fiamma.forEach(function(p){ p.t=1; });
   // dal basso verso l'alto, con un po' di disordine
-  var punti=corpo.map(function(p,i){ return {p:p, k:-(p.y-p.w/2)+((i*7919)%97)*.9}; }).sort(function(a,b){return a.k-b.k}).map(function(o){return o.p});
+  var punti=corpo.map(function(p,i){ return {p:p, k:-(p.y-p.w/2)+((i*7919)%97)*.9}; }).filter(function(o){ return o.p.t<1; }).sort(function(a,b){return a.k-b.k}).map(function(o){return o.p});
   var accesi=0;
-  // contorno della sagoma, nelle coordinate dell'SVG (620×620): è la strada delle meteore
-  var C=[280,90,300,90,300,110,320,130,380,130,400,150,420,150,420,170,460,210,540,210,540,430,500,430,480,410,420,410,400,430,400,490,420,510,420,550,440,570,140,570,160,550,160,510,180,490,180,450,200,430,200,330,180,310,180,270,160,250,140,250,140,230,80,170,100,170,120,190,140,190,160,170,160,150,180,150,200,130,260,130,280,110];
-  var strada=[], lungo=0;
-  (function(){
-    var n=C.length/2;
-    for(var i=0;i<=2*n;i++){
-      var x=C[(i%n)*2], y=C[(i%n)*2+1];
-      if(i){ var q=strada[i-1]; lungo+=Math.sqrt((x-q.x)*(x-q.x)+(y-q.y)*(y-q.y)); }
-      strada.push({x:x,y:y,s:lungo});
+  var stato={inchiostro:0, inchiostroT:0, vapore:0, vaporeT:0, t:0};
+
+  /* The boil. At every change of scene the moka simmers for a few seconds: bubbles are born on the surface of the coffee (the edge
+   * between lit and unlit dots; in the intro, at the bottom of the boiler) and climb a few rows, one dot at a time, fading as they go.
+   * The closer the story gets to 2028 the more bubbles there are and the higher they climb; going back, the moka is cooling and they
+   * are fewer. The finale ends with a last, thicker gurgle, then the steam starts.
+   * Each burst dies out within five seconds, so it needs no pause control (WCAG 2.2.2) and the drawing loop still goes to sleep.
+   * A dot never lights up again within REST seconds, so no dot blinks three times a second (WCAG 2.3.1).
+   * The flash rises fast and fades slowly, darker at its peak and cooling back to the dot colour, as in FastLED's TwinkleFOX;
+   * the climb is the heat propagation of PSX DOOM's fire (fabiensanglard.net/doom_fire_psx) */
+  var ATTACK=.07, DECAY=.5, REST=.35, STEP=.075;
+  // clock: seconds, it runs only while the moka is boiling · end/len: the current burst · rate: bubbles per second at its start ·
+  // rise: rows a bubble climbs · top: the finale's gurgle · queue: flashes waiting along the bubbles' way · steam: the steam waits for the burst
+  var boil={clock:0, end:0, len:1, rate:0, rise:0, top:false, next:0, queue:[], steam:false};
+  // exponential gaps between bubbles (a Poisson process): they never fall into a beat and rarely bunch up
+  function gap(rate){ return -Math.log(1-Math.random())/Math.max(rate,.01); }
+  function startBoil(i,back){
+    if(!ctx || fermo.matches) return;
+    var top=i===ultimo, q=i<primaTappa ? .08 : top ? 1 : (i-primaTappa+1)/(ultimo-primaTappa);
+    boil.top=top; boil.len=top ? 3 : 2.6;
+    boil.rate=(top ? 16 : 3+8*q)*(back ? .4 : 1);
+    boil.rise=Math.max(1,Math.round((top ? 6 : 2+4*q)-(back ? 1 : 0)));
+    // the finale's gurgle waits for the moka to reach the poster (the CSS moves it after 1.45 s on phones)
+    var start=boil.clock+(top ? 1.5 : 0);
+    boil.end=start+boil.len; boil.next=start+gap(boil.rate)*.3;
+    sveglia();
+  }
+  function spawn(){
+    var n=punti.length, lo, hi, p;
+    if(boil.top){ lo=Math.floor(n*.55); hi=n; }   // the gurgle is in the upper chamber
+    else { hi=accesi; lo=Math.max(0,hi-14); }
+    p=hi>lo ? punti[lo+Math.floor(Math.random()*(hi-lo))] : fiamma[Math.floor(Math.random()*fiamma.length)];
+    var amp=.65+.35*Math.random(), steps=boil.rise+Math.floor(Math.random()*2);
+    for(var k=0;p && k<=steps;k++){
+      boil.queue.push({p:p, at:boil.clock+k*STEP, amp:amp*(1-.5*k/(steps+1))});
+      if(k && Math.random()<.12) break;   // some bubbles burst early
+      // the heat goes up, now and then drifting to a side column
+      var r=Math.random(), d=r<.2 ? -1 : r<.4 ? 1 : 0, up=p.row-1;
+      p=grid[(p.col+d)+','+up] || grid[p.col+','+up] || grid[(p.col-d)+','+up];
     }
-    lungo/=2;   // la strada è percorsa due volte di fila, così un tratto può scavalcare il punto di partenza
-  })();
-  // giro: secondi per un giro completo · coda: lunghezza della scia sul contorno · w: spessore
-  var meteore=[{giro:11,fase:0,coda:.15,w:2.4},{giro:7,fase:.37,coda:.09,w:1.6},{giro:19,fase:.42,coda:.23,w:3}];
-  var stato={inchiostro:0, inchiostroT:0, scie:0, scieT:0, vapore:0, vaporeT:0, t:0};
+  }
+  function flash(p,amp){
+    if(boil.clock-p.last<REST) return;
+    p.last=boil.clock; p.age=0; p.amp=amp;
+  }
+  function envelope(p){
+    if(p.age<ATTACK){ var a=p.age/ATTACK; return p.amp*a*(2-a); }
+    var d=(p.age-ATTACK)/DECAY; return d>=1 ? 0 : p.amp*(1-d)*(1-d);
+  }
+  function steam(){ if(boil.steam){ boil.steam=false; stato.vaporeT=1; } }
+  // stops the boil at once: reduced motion turned on, or the tab hidden
+  function quiet(){
+    boil.queue=[]; boil.end=boil.clock;
+    corpo.forEach(function(p){ p.age=-1; p.f=0; });
+    steam();
+  }
+  function simmer(dt){
+    if(fermo.matches){ quiet(); return false; }
+    var busy=boil.queue.length>0, i, p;
+    for(i=0;!busy && i<corpo.length;i++) if(corpo[i].age>=0) busy=true;
+    if(!busy && boil.clock>=boil.end){ steam(); return false; }
+    boil.clock+=dt;
+    while(boil.clock<boil.end && boil.next<=boil.clock){
+      spawn();
+      // the burst runs out: fewer and fewer bubbles towards its end
+      var u=Math.min(.99,(boil.next-(boil.end-boil.len))/boil.len);
+      boil.next+=gap(boil.rate*Math.pow(1-u,1.4));
+    }
+    boil.queue=boil.queue.filter(function(e){ if(e.at>boil.clock) return true; flash(e.p,e.amp); return false; });
+    for(i=0;i<corpo.length;i++){
+      p=corpo[i]; if(p.age<0) continue;
+      p.age+=dt; p.f=envelope(p);
+      if(!p.f) p.age=-1;
+    }
+    return true;
+  }
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) quiet(); });
   function rgb(nome,riserva){
     var c=document.createElement('canvas'); c.width=c.height=1; var x=c.getContext('2d');
     x.fillStyle='#010203'; x.fillStyle=getComputedStyle(radice).getPropertyValue(nome).trim();
@@ -113,57 +182,43 @@
     x.fillRect(0,0,1,1); var d=x.getImageData(0,0,1,1).data; return [d[0],d[1],d[2]];
   }
   var cPunto=rgb('--punto',[135,140,107]), cNero=rgb('--nero',[14,17,9]);
-  function punto(s){
-    for(var i=1;i<strada.length;i++) if(strada[i].s>=s){
-      var a=strada[i-1], b=strada[i], u=(s-a.s)/((b.s-a.s)||1);
-      return {x:a.x+(b.x-a.x)*u, y:a.y+(b.y-a.y)*u, i:i};
-    }
-    return strada[strada.length-1];
-  }
-  function tratto(da,a){
-    var p=punto(da), q=punto(a);
-    ctx.beginPath(); ctx.moveTo(p.x,p.y);
-    for(var i=p.i;i<q.i;i++) ctx.lineTo(strada[i].x,strada[i].y);
-    ctx.lineTo(q.x,q.y); ctx.stroke();
-  }
   function verso(v,t,dt,tau){ return Math.abs(t-v)<.002 ? t : v+(t-v)*(1-Math.exp(-dt/tau)); }
   function avanza(dt){
     var svelto=fermo.matches, mosso=false, i, p;
     for(i=0;i<corpo.length;i++){ p=corpo[i]; if(p.v!==p.t){ p.v=svelto?p.t:verso(p.v,p.t,dt,.16); mosso=true; } }
-    ['inchiostro','scie','vapore'].forEach(function(k){
+    // before the steam: the end of the finale's burst is what lets the steam start
+    if(simmer(dt)) mosso=true;
+    ['inchiostro','vapore'].forEach(function(k){
       if(stato[k]!==stato[k+'T']){ stato[k]=svelto?stato[k+'T']:verso(stato[k],stato[k+'T'],dt,k==='inchiostro'?.22:.35); mosso=true; }
     });
-    if(!svelto && (stato.scie>0 || stato.vapore>0)){ stato.t+=dt; mosso=true; }
+    if(!svelto && stato.vapore>0){ stato.t+=dt; mosso=true; }
     return mosso;
   }
   function disegna(){
-    var k=tela.width/620, m=stato.inchiostro, i, p;
-    var col=[0,1,2].map(function(j){ return Math.round(cPunto[j]+(cNero[j]-cPunto[j])*m); }).join(',');
+    var k=tela.width/620, m=stato.inchiostro, i, p, v, lato;
+    var base=[0,1,2].map(function(j){ return cPunto[j]+(cNero[j]-cPunto[j])*m; });
+    var col='rgb('+base.map(Math.round).join(',')+')';
     var pieno=.85+(.82-.85)*m;
     ctx.setTransform(k,0,0,k,0,0); ctx.clearRect(0,0,620,620);
-    ctx.fillStyle='rgb('+col+')';
+    ctx.fillStyle=col;
     for(i=0;i<corpo.length;i++){
-      p=corpo[i]; var lato=p.w*(.38+.62*p.v);
+      p=corpo[i]; if(p.f) continue;
+      lato=p.w*(.38+.62*p.v);
       ctx.globalAlpha=pieno*(.2+.8*p.v); ctx.fillRect(p.x-lato/2,p.y-lato/2,lato,lato);
     }
+    // the dots a bubble is passing through, on top: lit, a little bigger, and darker at the peak of the flash
+    for(i=0;i<corpo.length;i++){
+      p=corpo[i]; if(!p.f) continue;
+      // the growth is the same for every dot: the dots of the upper chamber are a third of the boiler's, and a share of theirs would not show
+      v=Math.min(1,p.v+p.f); lato=p.w*(.38+.62*v)+3.5*p.f;
+      ctx.fillStyle='rgb('+base.map(function(b,j){ return Math.round(b+(cNero[j]-b)*.9*p.f); }).join(',')+')';
+      ctx.globalAlpha=pieno*(.2+.8*v); ctx.fillRect(p.x-lato/2,p.y-lato/2,lato,lato);
+    }
+    ctx.fillStyle=col;
     if(stato.vapore>0){
       var f=(stato.t/3.6)%1, e=1-Math.abs(2*f-1); e=fermo.matches?1:(e<.5?2*e*e:1-2*(1-e)*(1-e));
       var su=fermo.matches?0:10-14*e;
       for(i=0;i<fumo.length;i++){ p=fumo[i]; ctx.globalAlpha=pieno*stato.vapore*(.3+.7*e); ctx.fillRect(p.x-p.w/2,p.y-p.w/2+su,p.w,p.w); }
-    }
-    if(stato.scie>0){
-      ctx.strokeStyle='rgb('+cNero.join(',')+')'; ctx.lineJoin='round';
-      meteore.forEach(function(me){
-        var testa=((stato.t/me.giro+me.fase)%1)*lungo+lungo, coda=me.coda*lungo, N=28, j;
-        ctx.lineCap='butt';
-        for(j=N;j>0;j--){   // dalla punta della coda verso la testa: sempre più scura e più spessa
-          var u=j/N;
-          ctx.globalAlpha=stato.scie*.75*Math.pow(1-u,1.5); ctx.lineWidth=me.w*(1.5-u);
-          tratto(testa-coda*u, testa-coda*(u-1/N)+.5);
-        }
-        ctx.lineCap='round'; ctx.globalAlpha=stato.scie; ctx.lineWidth=me.w*2.1;
-        tratto(testa-coda*.07, testa);
-      });
     }
     ctx.globalAlpha=1;
   }
@@ -173,7 +228,7 @@
     var mosso=avanza(dt); disegna();
     if(mosso) requestAnimationFrame(fotogramma); else { inMoto=false; ultimoT=0; }
   }
-  function sveglia(){ if(ctx && senza.indexOf('moka')<0 && !inMoto){ inMoto=true; requestAnimationFrame(fotogramma); } }
+  function sveglia(){ if(ctx && !inMoto){ inMoto=true; requestAnimationFrame(fotogramma); } }
   // il canvas ha i pixel dello schermo, e sul telefono anche quelli dell'ingrandimento che la moka ha durante il racconto
   function taglia(){
     var lato=tela.clientWidth; if(!lato) return;
@@ -193,7 +248,7 @@
   // un salto lungo attraversa le tappe in pochi decimi di secondo, e una foto ancora da decodificare comparirebbe a metà dissolvenza
   var sfondo=document.querySelector('.sfondo');
   var foto=scene.map(function(s){
-    var src=s.getAttribute('data-foto'); if(!src || senza.indexOf('foto')>=0) return null;
+    var src=s.getAttribute('data-foto'); if(!src) return null;
     var f=document.createElement('div'); f.className='foto'; f.setAttribute('data-src',src);
     sfondo.appendChild(f); return f;
   });
@@ -252,6 +307,7 @@
     var quota=(pos-(primaTappa-.5))/(ultimo-.5-(primaTappa-.5));
     moka(i===ultimo ? punti.length : Math.round(Math.max(0,Math.min(1,quota))*punti.length));
     if(i===passoOra) return;
+    var indietro=i<passoOra;
     mostra(i, i>passoOra ? 1 : -1, passoOra<0);
     passoOra=i;
     scene.forEach(function(s,j){
@@ -263,7 +319,11 @@
     var fase=i<primaTappa ? 'intro' : i<ultimo ? 'storia' : 'fine';
     if(fase==='fine') volo();
     radice.setAttribute('data-fase',fase);
-    stato.inchiostroT=foto[i]?1:0; stato.scieT=fase==='intro'&&!fermo.matches?.8:0; stato.vaporeT=fase==='fine'?1:0; sveglia();
+    // in the finale the steam waits for the last gurgle; with reduced motion there is none, and it comes at once
+    stato.inchiostroT=foto[i]?1:0; stato.vaporeT=0; boil.steam=fase==='fine';
+    startBoil(i,indietro);
+    if(fermo.matches || !ctx) steam();
+    sveglia();
     var t=tappe[Math.max(0,Math.min(tappe.length-1,i-primaTappa))];
     anni.forEach(function(a,k){
       if(fase==='storia' && a.hash==='#'+t.getAttribute('data-anno')) a.setAttribute('aria-current','true');
