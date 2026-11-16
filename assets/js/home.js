@@ -468,6 +468,15 @@
   function misura(){ radice.style.setProperty('--finale-h',finale.offsetHeight+'px'); }
   if('ResizeObserver' in window) new ResizeObserver(misura).observe(finale);
   misura();
+  // in the finale the languages take the sign-up link's place: they need its width plus the gap (both change with
+  // the language, the breakpoint and the font loading, and the header's right side grows or shrinks with them)
+  var fine=document.querySelector('.testa__fine'), fuori=fine.querySelector('.testa__fuori');
+  function misuraFuori(){
+    var spazio=parseFloat(getComputedStyle(fine).columnGap)||0;
+    fine.style.setProperty('--fuori-w',(fuori.getBoundingClientRect().width+spazio)+'px');
+  }
+  if('ResizeObserver' in window) new ResizeObserver(misuraFuori).observe(fine);
+  misuraFuori();
 })();
 
 /* Language switch on the home page: the other language opens on the same scene (#1994, #2028…), not back at the start.

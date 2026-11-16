@@ -178,6 +178,11 @@ html.js{overflow:hidden;overscroll-behavior:none;touch-action:pinch-zoom}
 .js[data-fase="fine"] .righello,.js[data-fase="fine"] .cenno{opacity:0;visibility:hidden;transition-delay:0s,var(--dur-scena)}
 .js .testa__marca,.js .testa__fuori{transition:opacity var(--dur-scena) var(--ease-out),visibility 0s}
 .js[data-fase="fine"] .testa__marca,.js[data-fase="fine"] .testa__fuori{opacity:0;visibility:hidden;transition-delay:0s,var(--dur-scena)}
+/* In the finale the languages slide into the sign-up link's place, so the header keeps its right edge.
+   --fuori-w (the link's width plus the gap) is measured by home.js */
+.js .lang-switch{transition:transform var(--dur-scena) var(--ease-in-out)}
+/* on the way in they wait for the link to fade a little, then take longer than the fade, so they never cover it */
+.js[data-fase="fine"] .lang-switch{transform:translateX(var(--fuori-w,0px));transition-duration:1.4s;transition-delay:.25s}
 
 /* Il blocco finale sta sotto la moka, nello spazio che il poster lascia libero */
 :root{--rit-finale:.45s}
@@ -244,6 +249,6 @@ html.js{overflow:hidden;overscroll-behavior:none;touch-action:pinch-zoom}
 }
 @media (prefers-reduced-motion:reduce){
   .cenno::before{animation:none}
-  .js .marchio,.js .anno,.js .riga,.js .marchio__nome b,.js .marchio__28,.js .marchio__sito,.js .finale,.js .cifra,.js .nastro,.js .barra{transition-duration:.15s!important;transition-delay:0s!important}
+  .js .marchio,.js .anno,.js .riga,.js .marchio__nome b,.js .marchio__28,.js .marchio__sito,.js .finale,.js .cifra,.js .nastro,.js .barra,.js .lang-switch{transition-duration:.15s!important;transition-delay:0s!important}
   .js[data-fase="fine"] .anno,.js:not([data-fase="fine"]) .finale{transform:none}
 }
