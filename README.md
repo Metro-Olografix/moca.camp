@@ -19,11 +19,12 @@ hugo --gc --minify     # build di produzione in public/
 | --- | --- |
 | `content/it/`, `content/en/` | I contenuti, una cartella per lingua. `_index.md` contiene i testi della home: le battute iniziali e il blocco finale con il modulo per gli avvisi. |
 | `data/history.yaml` | La cronologia delle edizioni, una tappa per anno, con i testi in tutte e due le lingue. Ogni tappa diventa una scena, un'ancora e un punto del righello. |
+| `content/*/grazie.md` | La pagina di ringraziamento dopo l'iscrizione (`/grazie/` e `/en/thanks/`), con i link al sito e ai social di `params.socials`. Su Keila, nelle impostazioni del form, la Success URL è `https://moca.camp/grazie/`: è una sola per tutte le lingue, per questo la pagina riporta anche il testo inglese. |
 | `i18n/it.toml`, `i18n/en.toml` | Le parole dell'interfaccia: testata, etichette, messaggi del modulo, pagina 404. |
 | `hugo.toml` | Configurazione, voci della testata e indirizzo che riceve le iscrizioni (`params.signup.endpoint`). |
 | `layouts/` | I template: `home.html` per la home a scene, `page.html` e `section.html` per le pagine di contenuto. |
 | `assets/css/` | `base.css` è comune a tutte le pagine; `home.css` contiene le scene della home e `page.css` le pagine di contenuto. |
-| `assets/js/home.js` | Lo script della home: scene, moka su canvas, modulo per gli avvisi. |
+| `assets/js/home.js` | Lo script della home: scene, moka su canvas, selettore di lingua che conserva la scena. Il modulo per gli avvisi è il form di Keila e non usa script nostri. |
 | `static/` | File copiati così come sono: font, foto delle edizioni, `og.jpg`, favicon, GSAP in `vendor/`. |
 
 ## Lingue

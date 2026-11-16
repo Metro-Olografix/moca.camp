@@ -41,6 +41,20 @@ disableKinds = ["taxonomy", "term", "rss"]
     endpoint = "https://app.keila.io/forms/nfrm_y9zL2GRL"
     captchaSitekey = "a1c5fab7-71df-4ea4-af75-87a3d07c61de"
 
+  # Metro Olografix's social profiles, in display order (the same ones olografix.org lists)
+  [[params.socials]]
+    name = "Instagram"
+    url = "https://www.instagram.com/metroolografix"
+  [[params.socials]]
+    name = "Facebook"
+    url = "https://www.facebook.com/MetroOlografix"
+  [[params.socials]]
+    name = "LinkedIn"
+    url = "https://it.linkedin.com/company/metro-olografix"
+  [[params.socials]]
+    name = "GitHub"
+    url = "https://github.com/Metro-Olografix"
+
 # Header sections. "url" is an anchor of the home page: on the home page the link stays an anchor, which home.js turns
 # into a scene; on every other page it leads to the home page of the same language. The label comes from i18n
 # (key = identifier). "phase" is the home phase in which the link is marked current (the data-fase attribute read by home.js).

@@ -30,6 +30,18 @@ body{display:flex;flex-direction:column;min-height:100svh}
 .page__translation{margin-top:2.4em;padding-top:1.2em;border-top:1px solid var(--nero);font-size:16px;color:var(--oliva)}
 .page__translation strong{color:var(--nero);font-weight:500}
 
+/* The same message in another language, right under the page's own text (thank-you page) */
+.page__aside{margin-top:1em;font-size:16px;color:var(--oliva)}
+.page__aside strong{color:var(--nero);font-weight:500}
+
+/* Link list (thank-you page): one row per site or profile, name on the left, address in mono on the right */
+.link-list{max-width:38em;margin-top:clamp(20px,3svh,32px);border-top:1px solid var(--nero)}
+.link-list a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--nero);text-decoration:none}
+.link-list__name{font-size:clamp(18px,1.9vw,22px);font-weight:500;white-space:nowrap}
+.link-list__address{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--oliva)}
+.link-list a:hover .link-list__name,.link-list a:focus-visible .link-list__name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.link-list a:hover .link-list__address{color:var(--nero)}
+
 /* Section index: one entry per page */
 .page-index{max-width:38em;margin-top:clamp(24px,4svh,40px);border-top:1px solid var(--nero)}
 .page-index li{padding:18px 0;border-bottom:1px solid var(--nero)}
