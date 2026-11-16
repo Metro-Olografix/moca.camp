@@ -216,12 +216,24 @@ html.js{overflow:hidden;overscroll-behavior:none;touch-action:pinch-zoom}
   .js .cenno{left:auto;right:var(--margine)}
   .sfondo::after{background:radial-gradient(ellipse 95% 30% at 35% 24%,var(--velo) 0%,var(--velo) 45%,var(--velo-zero) 100%)}
   /* sul telefono il blocco finale sta in basso, a tutta larghezza, dove arriva il pollice: moka e marchio salgono di quanto serve
-   * a fargli posto (--finale-h è misurata dallo script). In basso non incrocia il volo dell'anno, quindi entra subito */
-  :root{--rit-finale:.55s;--sotto:calc(var(--finale-h,0px) + clamp(12px,2.4svh,30px) + 18px)}
+   * a fargli posto (--finale-h è misurata dallo script). It enters once the moka has started rising (see below) */
+  :root{--rit-finale:1.9s;--sotto:calc(var(--finale-h,0px) + clamp(12px,2.4svh,30px) + 18px)}
   .js .finale{right:var(--margine);width:auto;max-width:34em}
   /* il dump di byte parte sotto la testata, così i punti non finiscono sotto i link */
   .js .marchio{padding-top:var(--testa);padding-bottom:var(--sotto)}
-  .js[data-fase="fine"] .moka svg,.js[data-fase="fine"] .moka canvas{transform:translateY(calc(-1 * var(--sotto)))}
+  /* Short phones (Safari with its bars, an iPhone SE) have less room above the finale block than the poster needs.
+   * The moka rises by --sotto but never above the header, and it shrinks to the room left between the header and the block */
+  :root{--moka-l:min(42vw,200px,100svh - var(--testa) - var(--sotto) - 24px)}
+  .js .moka svg,.js .moka canvas{width:var(--moka-l)}
+  .js[data-fase="fine"] .moka svg,.js[data-fase="fine"] .moka canvas{transform:translateY(calc(-1 * min(var(--sotto),100svh - 4.4em - var(--moka-l) - var(--testa) - 8px)))}
+  /* the column keeps to the screen's height and the dump gives way: the bottom rows first, then the top ones (home.js draws
+   * as many rows as fit, none included), so the wordmark never runs into the form */
+  .js .marchio{min-height:0}
+  .marchio__punti{min-height:0;flex:1 1 3.2em;overflow:hidden}
+  .marchio__punti--basso{flex:0 20 3.2em}
+  /* The moka rises to the poster only when the counter leaves for the wordmark: it would otherwise sit under 2028 while the
+   * century scrolls away. The finale block waits for it too (--rit-finale above), or it would appear over the moka on its way up */
+  .js[data-fase="fine"] .moka svg,.js[data-fase="fine"] .moka canvas{transition-delay:1.45s,0s,0s}
 }
 @media (max-width:600px){
   :root{--em:clamp(22px,8.2vw,34px);--ingr:1.45}
@@ -251,4 +263,6 @@ html.js{overflow:hidden;overscroll-behavior:none;touch-action:pinch-zoom}
   .cenno::before{animation:none}
   .js .marchio,.js .anno,.js .riga,.js .marchio__nome b,.js .marchio__28,.js .marchio__sito,.js .finale,.js .cifra,.js .nastro,.js .barra,.js .lang-switch{transition-duration:.15s!important;transition-delay:0s!important}
   .js[data-fase="fine"] .anno,.js:not([data-fase="fine"]) .finale{transform:none}
+  /* the counter does not fly here, so the moka has nothing to wait for */
+  .js .moka svg,.js .moka canvas{transition-delay:0s!important}
 }

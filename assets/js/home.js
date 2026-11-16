@@ -15,9 +15,10 @@
     }
     return r;
   }
+  // as many rows as fit; on short phones the CSS lets a block shrink to nothing, and then it gets none
   function righe(el){
     var em=parseFloat(getComputedStyle(marchio).fontSize);
-    return Math.max(1, Math.round(el.clientHeight/(1.6*em)));
+    return Math.floor(el.clientHeight/(1.6*em)+.5);
   }
   function disegna(){
     var n=righe(alto), nb=righe(basso);
