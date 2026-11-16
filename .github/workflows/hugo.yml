@@ -23,18 +23,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # Keep in sync with the version used locally (hugo version)
-      HUGO_VERSION: 0.162.1
+      # Keep in sync with the version used locally (hugo version) and with the minimum in README.md.
+      # Since v0.170.0 there is a single Hugo edition: no "extended" package (the site never needed it, it uses no Sass)
+      HUGO_VERSION: 0.170.0
     steps:
       - name: Install Hugo CLI
         run: |
-          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
+          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.deb \
           && sudo dpkg -i ${{ runner.temp }}/hugo.deb
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Build with Hugo
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
@@ -44,7 +45,7 @@ jobs:
         # and canonical, og:url and og:image must always point to https://moca.camp/ (set in hugo.toml)
         run: hugo --gc --minify
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
 
@@ -57,4 +58,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -6,7 +6,7 @@ Per strategia, pubblico e vincoli si parte da [PRODUCT.md](PRODUCT.md).
 
 ## Lavorare in locale
 
-Serve Hugo 0.162.1 o successivo (la versione usata in CI è scritta in `.github/workflows/hugo.yml`).
+Serve Hugo 0.170.0 o successivo: la 0.168.0 è la prima con `Language.Translate`, che la pagina 404 usa per parlare in tutte le lingue. La versione usata in CI è scritta in `.github/workflows/hugo.yml`. Se il pacchetto della propria distribuzione è più vecchio, il binario ufficiale si scarica dalle [release di Hugo](https://github.com/gohugoio/hugo/releases).
 
 ```sh
 hugo server            # anteprima su http://localhost:1313, si aggiorna da sola

@@ -7,6 +7,7 @@
   {{- $target := .Home }}
   {{- range $page.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $target = . }}{{ end }}{{ end }}
   {{- $current := eq $lang $page.Language.Lang }}
-  <li><a href="{{ $target.RelPermalink }}" hreflang="{{ $lang }}" lang="{{ $lang }}"{{ if $current }} aria-current="true"{{ end }}>{{ .Language.Label }}</a></li>
+  {{- /* The visible label is the short code (IT, EN); screen readers hear the language's own name, in that language */}}
+  <li><a href="{{ $target.RelPermalink }}" hreflang="{{ $lang }}" lang="{{ $lang }}" aria-label="{{ .Language.Translate "languageName" }}"{{ if $current }} aria-current="true"{{ end }}>{{ .Language.Label }}</a></li>
   {{- end }}
 </ul>

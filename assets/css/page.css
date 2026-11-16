@@ -26,6 +26,10 @@ body{display:flex;flex-direction:column;min-height:100svh}
 .prose hr{height:0;border:0;border-top:1px solid var(--nero)}
 .prose img{display:block;max-width:100%;height:auto}
 
+/* The 404 message repeated in the other languages, below a hairline */
+.page__translation{margin-top:2.4em;padding-top:1.2em;border-top:1px solid var(--nero);font-size:16px;color:var(--oliva)}
+.page__translation strong{color:var(--nero);font-weight:500}
+
 /* Section index: one entry per page */
 .page-index{max-width:38em;margin-top:clamp(24px,4svh,40px);border-top:1px solid var(--nero)}
 .page-index li{padding:18px 0;border-bottom:1px solid var(--nero)}

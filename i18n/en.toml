@@ -9,6 +9,8 @@ headerSignup = "Get updates"
 homeLinkLabel = "moca 28, back to the start"
 footerHomeLabel = "moca 28, camp home page"
 language = "Language"
+# The language's own name, in that language (read by screen readers on the language switch)
+languageName = "English"
 
 # Home page
 mokaLabel = "A moka pot made of dots, with steam rising"

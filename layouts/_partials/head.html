@@ -55,7 +55,7 @@
 {{- /* Only in `hugo -e og` (scripts/brand-assets.sh): the home page becomes the bare final poster, settled at once, to be shot as og.jpg */}}
 {{- if and .IsHome (eq hugo.Environment "og") }}
 <style>.testa,.finale,.righello,.cenno{display:none!important}*,*::before,*::after{transition:none!important;animation:none!important}
-.schermo{grid-template-columns:auto auto;justify-content:center;column-gap:72px}.moka svg,.moka canvas{height:64vh!important}</style>
+.schermo{grid-template-columns:auto auto;justify-content:center;column-gap:72px}.moka svg,.moka canvas{height:64vh!important}.js .marchio{padding-top:0}</style>
 {{- end }}
 {{- /* Structured data: only facts that are true today. No Event until the 2028 dates and venue exist (startDate and location are required) */}}
 {{- if .IsHome }}

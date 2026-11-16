@@ -171,6 +171,9 @@ html.js{overflow:hidden;overscroll-behavior:none;touch-action:pinch-zoom}
 /* La moka si compone punto per punto; il marchio arriva solo alla fine */
 .js .marchio{transition:visibility 0s}
 .js:not([data-fase="fine"]) .marchio{visibility:hidden;transition-delay:.5s}
+/* The byte dump starts below the header on every screen, as it already did on phones: the language switch stays visible
+ * in the finale, and its first row of dots would otherwise sit right behind IT/EN */
+.js .marchio{padding-top:var(--testa)}
 .js .riga,.js .marchio__nome b,.js .marchio__28,.js .marchio__sito{transition:opacity .45s var(--ease-out)}
 .js:not([data-fase="fine"]) .riga,.js:not([data-fase="fine"]) .marchio__nome b,.js:not([data-fase="fine"]) .marchio__28,.js:not([data-fase="fine"]) .marchio__sito{opacity:0}
 .js[data-fase="fine"] .riga{transition-delay:calc(1.7s + var(--r,0) * 45ms)}
