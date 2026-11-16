@@ -40,13 +40,14 @@ Il 16 novembre 2026 la regola "un solo file, tutto scritto a mano" è stata alle
 
 La pagina non carica nulla da terze parti: nessun tracker, nessun analytics, nessun CDN e nessun font remoto. Tutto ciò che serve, compresi i font in `static/fonts/`, vive nel repo. Anche questo vincolo vale per tutto il lavoro futuro.
 
+Il sito è in italiano e in inglese: la decisione è del 16 novembre 2026. L'italiano sta alla radice del dominio e resta la lingua di riferimento, mentre l'inglese sta sotto `/en/`. Le due versioni dicono le stesse cose; un contenuto nuovo nasce in italiano e la sua traduzione lo segue.
+
 Il modulo di iscrizione invia un POST con il campo `email` all'indirizzo configurato in `hugo.toml`, nel parametro `params.signup.endpoint`. Oggi il parametro è vuoto, quindi il modulo non invia nulla e mostra un messaggio che dice che le iscrizioni non sono ancora attive.
 
 Decisioni ancora aperte:
 
 - Il servizio che riceverà le iscrizioni via mail non è stato scelto. Qualunque scelta dovrà rispettare il vincolo sulle terze parti, almeno per ciò che la pagina carica nel browser.
 - Dell'edizione 2028 sono decisi soltanto l'anno e la regione, l'Abruzzo. Date, luogo, biglietti e programma non esistono ancora.
-- La pagina è oggi in italiano. Una versione in un'altra lingua non è stata né decisa né esclusa.
 
 ## Brand Commitments
 
@@ -56,7 +57,7 @@ Il MOCA si è sempre tenuto in Abruzzo, tra Pescara e Pineto. Il testo non deve 
 
 L'edizione 2024 si chiamava "Back to the r00t" ed era dedicata a manray: sono fatti storici e si riportano così come sono.
 
-Il testo usa un linguaggio neutro rispetto al genere: niente maschile generico riferito alle persone. Si preferiscono "chi", "le persone", i nomi collettivi e i sostantivi astratti ("chi ha curiosità" invece di "chi è curioso", "tre giorni di campeggio" invece di "tre giorni accampati"). Vale per la pagina, per i messaggi del modulo e per i documenti del progetto.
+Il testo usa un linguaggio neutro rispetto al genere: niente maschile generico riferito alle persone. Si preferiscono "chi", "le persone", i nomi collettivi e i sostantivi astratti ("chi ha curiosità" invece di "chi è curioso", "tre giorni di campeggio" invece di "tre giorni accampati"). Vale per la pagina, per i messaggi del modulo e per i documenti del progetto. In inglese la stessa regola si applica con le forme dell'inglese: "you", "people", il "they" singolare, mai "guys".
 
 Il testo attuale della pagina usa frasi brevi e asciutte, con un filo di ironia ("Torna ogni quattro anni. Più o meno."). È il tono osservato nella pagina e non è stato discusso come vincolo esplicito.
 

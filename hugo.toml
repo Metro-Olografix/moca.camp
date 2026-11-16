@@ -1,43 +1,62 @@
 baseURL = "https://moca.camp/"
-locale = "it-IT"
-defaultContentLanguage = "it"
 title = "moca//28"
 enableRobotsTXT = true
-# Generated titles (e.g. from the archetype) capitalise only the first word, as Italian does
+# Generated titles (e.g. from the archetype) capitalise only the first word, as Italian does (and plain English sentence case)
 titleCaseStyle = "firstupper"
+
+# Italian at the site root, English under /en/. Each language has its own content directory:
+# a page and its translation share the same path inside content/it and content/en.
+defaultContentLanguage = "it"
+defaultContentLanguageInSubdir = false
 
 # No tags, categories or RSS feeds: the site doesn't use them, and Hugo would otherwise build empty pages
 disableKinds = ["taxonomy", "term", "rss"]
 
+[languages]
+  [languages.it]
+    locale = "it-IT"
+    label = "IT"
+    weight = 1
+    contentDir = "content/it"
+    [languages.it.params]
+      description = "moca//28, il più antico hacker camp italiano, torna nel 2028. Sempre in Abruzzo."
+      imageAlt = "moca//28, una moka fatta di punti"
+  [languages.en]
+    locale = "en-US"
+    label = "EN"
+    weight = 2
+    contentDir = "content/en"
+    [languages.en.params]
+      description = "moca//28, Italy's oldest hacker camp, is back in 2028. Still in Abruzzo."
+      imageAlt = "moca//28, a moka pot made of dots"
+
 [params]
-  description = "moca//28, il più antico hacker camp italiano, torna nel 2028. Sempre in Abruzzo."
   image = "og.jpg"
-  imageAlt = "moca//28, una moka fatta di punti"
   olografix = "https://www.olografix.org/"
 
-  # URL that receives the POST of the updates sign-up form (field "email").
+  # URL that receives the POST of the updates sign-up form (field "email"), for every language.
   # While empty, the form sends nothing and says that sign-ups are not open yet.
   [params.signup]
     endpoint = ""
 
-# Header sections. On the home page the links stay anchors (#intro, #1994…) that the home script turns into scenes;
-# on every other page they lead back to the home page. "phase" is the home phase in which the link is marked current
-# (it becomes the data-fase attribute read by home.js).
+# Header sections. "url" is an anchor of the home page: on the home page the link stays an anchor, which home.js turns
+# into a scene; on every other page it leads to the home page of the same language. The label comes from i18n
+# (key = identifier). "phase" is the home phase in which the link is marked current (the data-fase attribute read by home.js).
 [[menus.main]]
-  name = "Camp"
-  url = "/#intro"
+  identifier = "navCamp"
+  url = "#intro"
   weight = 10
   [menus.main.params]
     phase = "intro"
 [[menus.main]]
-  name = "Storia"
-  url = "/#1994"
+  identifier = "navHistory"
+  url = "#1994"
   weight = 20
   [menus.main.params]
     phase = "storia"
 [[menus.main]]
-  name = "2028"
-  url = "/#2028"
+  identifier = "navSignup"
+  url = "#2028"
   weight = 30
   [menus.main.params]
     phase = "fine"

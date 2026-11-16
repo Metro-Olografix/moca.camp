@@ -17,14 +17,27 @@ hugo --gc --minify     # build di produzione in public/
 
 | Percorso | Contenuto |
 | --- | --- |
-| `content/_index.md` | I testi della home: le battute iniziali e il blocco finale con il modulo per gli avvisi. |
-| `data/history.yaml` | La cronologia delle edizioni, una tappa per anno. Ogni tappa diventa una scena, un'ancora e un punto del righello. |
-| `content/<pagina>.md` | Le pagine di contenuto future (codice di condotta, logistica, FAQ…). Si creano con `hugo new content <pagina>.md`. |
+| `content/it/`, `content/en/` | I contenuti, una cartella per lingua. `_index.md` contiene i testi della home: le battute iniziali e il blocco finale con il modulo per gli avvisi. |
+| `data/history.yaml` | La cronologia delle edizioni, una tappa per anno, con i testi in tutte e due le lingue. Ogni tappa diventa una scena, un'ancora e un punto del righello. |
+| `i18n/it.toml`, `i18n/en.toml` | Le parole dell'interfaccia: testata, etichette, messaggi del modulo, pagina 404. |
 | `hugo.toml` | Configurazione, voci della testata e indirizzo che riceve le iscrizioni (`params.signup.endpoint`). |
 | `layouts/` | I template: `home.html` per la home a scene, `page.html` e `section.html` per le pagine di contenuto. |
 | `assets/css/` | `base.css` è comune a tutte le pagine; `home.css` contiene le scene della home e `page.css` le pagine di contenuto. |
 | `assets/js/home.js` | Lo script della home: scene, moka su canvas, modulo per gli avvisi. |
-| `static/` | File copiati così come sono: font, foto delle edizioni, `og.jpg`, GSAP in `vendor/`, `CNAME`. |
+| `static/` | File copiati così come sono: font, foto delle edizioni, `og.jpg`, favicon, GSAP in `vendor/`. |
+
+## Lingue
+
+Il sito è in italiano alla radice (`moca.camp/`) e in inglese sotto `/en/`. Una pagina e la sua traduzione stanno allo stesso percorso nelle due cartelle, e così Hugo sa che sono la stessa pagina: il selettore di lingua porta dall'una all'altra e i motori di ricerca ricevono i collegamenti `hreflang`. Se una pagina non ha ancora la traduzione, il selettore porta alla home dell'altra lingua.
+
+Le pagine di contenuto future (codice di condotta, logistica, FAQ…) si creano così:
+
+```sh
+hugo new content content/it/codice-di-condotta.md
+hugo new content content/en/codice-di-condotta.md   # stesso nome di file: è la traduzione
+```
+
+Una parola nuova dell'interfaccia va aggiunta in entrambi i file di `i18n/`.
 
 ## Anteprima social e favicon
 

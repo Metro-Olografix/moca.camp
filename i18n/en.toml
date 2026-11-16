@@ -1,0 +1,37 @@
+# Interface strings. Page copy lives in content/en, the timeline in data/history.yaml.
+
+# Header and footer
+navCamp = "Camp"
+navHistory = "History"
+navSignup = "2028"
+navSections = "Sections"
+headerSignup = "Get updates"
+homeLinkLabel = "moca 28, back to the start"
+footerHomeLabel = "moca 28, camp home page"
+language = "Language"
+
+# Home page
+mokaLabel = "A moka pot made of dots, with steam rising"
+historyLabel = "The history, year by year"
+yearsLabel = "Years"
+scrollHint = "scroll"
+moreHint = "continue"
+linkEditionSite = "Edition website"
+linkPhotos = "Photos"
+linkAnniversaryPhotos = "Anniversary photos"
+
+# Sign-up form. In formDone, %s is replaced by the email address
+formButton = "Notify me"
+formPlaceholder = "you@example.org"
+formEmpty = "Enter your email to get updates."
+formInvalid = "This email doesn't look right: check it and try again."
+formClosed = "Sign-ups aren't open yet. Try again in a few days."
+formSending = "Sending…"
+formDone = "Done. We'll write to %s when there's news about MOCA."
+formFailed = "We couldn't save your email. Check your connection and try again."
+
+# 404
+notFoundTitle = "Page not found"
+notFoundHeading = "This page doesn't exist."
+notFoundText = "The address may be wrong, or the page may have moved."
+notFoundLink = "Back to the camp page"

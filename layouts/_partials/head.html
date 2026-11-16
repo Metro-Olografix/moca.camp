@@ -1,7 +1,8 @@
 {{- $is404 := eq .Kind "404" -}}
 {{- $description := .Description | default site.Params.description -}}
-{{- /* Hugo's built-in 404 title is in English */ -}}
-{{- $pageTitle := cond $is404 "Pagina non trovata" .Title -}}
+{{- /* Hugo's built-in 404 title is always in English */ -}}
+{{- $pageTitle := cond $is404 (T "notFoundTitle") .Title -}}
+{{- $ogLocale := replace site.Language.Locale "-" "_" -}}
 {{- $title := cond .IsHome .Title (printf "%s · %s" $pageTitle site.Title) -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,11 +12,23 @@
 <meta name="robots" content="noindex">
 {{- else }}
 <link rel="canonical" href="{{ .Permalink }}">
+{{- /* Every language version of this page, itself included, plus x-default (the Italian one) for everyone else */}}
+{{- if .IsTranslated }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{- end }}
+{{- range .AllTranslations }}{{ if eq .Language.Lang hugo.Sites.Default.Language.Lang }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- end }}{{ end }}
+{{- end }}
 {{- end }}
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ cond .IsHome site.Title $pageTitle }}">
 <meta property="og:description" content="{{ .Params.ogDescription | default $description }}">
-<meta property="og:locale" content="it_IT">
+<meta property="og:locale" content="{{ $ogLocale }}">
+{{- range .Translations }}
+<meta property="og:locale:alternate" content="{{ replace .Language.Locale "-" "_" }}">
+{{- end }}
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:image" content="{{ site.Params.image | absURL }}">

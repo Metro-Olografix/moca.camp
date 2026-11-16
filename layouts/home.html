@@ -3,6 +3,7 @@
 {{- $intro := .Params.intro -}}
 {{- $signup := .Params.signup -}}
 {{- $stops := hugo.Data.history -}}
+{{- $lang := site.Language.Lang -}}
 {{- $lastScene := add (len $intro) (len $stops) -}}
 {{- $shortYear := substr (string $signup.year) 2 -}}
 <div class="fondo" aria-hidden="true"><i></i></div>
@@ -23,7 +24,7 @@
       {{- range $intro }}
       <p class="battuta">{{ with .eyebrow }}<small>{{ . }}</small>{{ end }}{{ .text | safeHTML }}</p>
       {{- end }}
-      <section class="cronaca" aria-label="La storia, anno per anno">
+      <section class="cronaca" aria-label="{{ T "historyLabel" }}">
         <div class="anno" aria-hidden="true">
           {{- range seq 4 }}
           <span class="cifra"><span class="nastro"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span>{{ if le . 2 }}<i class="barra">/</i>{{ end }}</span>
@@ -32,16 +33,16 @@
         <ol class="tappe">
           {{- range $stops }}
           <li class="tappa" data-anno="{{ .year }}"{{ with .photo }} data-foto="{{ . | relURL }}"{{ end }}><time datetime="{{ .year }}">{{ .year }}</time>
-            <p class="tappa__testo">{{ .text }}</p>
-            <p class="tappa__meta">{{ .meta }}</p>
+            <p class="tappa__testo">{{ index .text $lang }}</p>
+            <p class="tappa__meta">{{ index .meta $lang }}</p>
             {{- with .links }}
-            <p class="tappa__foto">{{ range . }}<a href="{{ .url }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}</p>
+            <p class="tappa__foto">{{ range . }}<a href="{{ .url }}">{{ T .kind }} <span aria-hidden="true">↗</span></a>{{ end }}</p>
             {{- end }}</li>
           {{- end }}
         </ol>
       </section>
     </div>
-    <nav class="righello" aria-label="Anni">
+    <nav class="righello" aria-label="{{ T "yearsLabel" }}">
       {{- range $stops }}
       <a href="#{{ .year }}">{{ .year }}</a>
       {{- end }}
@@ -49,18 +50,21 @@
     </nav>
     <section class="finale" aria-labelledby="finale-titolo">
       <h2 class="finale__titolo" id="finale-titolo">{{ $signup.title }}</h2>
-      <form class="avviso" method="post"{{ with site.Params.signup.endpoint }} action="{{ . }}"{{ end }} novalidate>
+      {{- /* The form's messages travel as data-msg-* attributes, read by home.js, so the script holds no copy */}}
+      <form class="avviso" method="post"{{ with site.Params.signup.endpoint }} action="{{ . }}"{{ end }} novalidate
+        data-msg-empty="{{ T "formEmpty" }}" data-msg-invalid="{{ T "formInvalid" }}" data-msg-closed="{{ T "formClosed" }}"
+        data-msg-sending="{{ T "formSending" }}" data-msg-done="{{ T "formDone" }}" data-msg-failed="{{ T "formFailed" }}">
         <label for="avviso-mail">{{ $signup.label }}</label>
         <div class="avviso__riga">
-          <input id="avviso-mail" name="email" type="email" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="tu@esempio.org" aria-describedby="avviso-nota avviso-stato">
+          <input id="avviso-mail" name="email" type="email" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="{{ T "formPlaceholder" }}" aria-describedby="avviso-nota avviso-stato">
           <input class="trappola" name="sito" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit">Avvisami</button>
+          <button type="submit">{{ T "formButton" }}</button>
         </div>
         <p class="avviso__stato" id="avviso-stato" role="status" aria-live="polite" tabindex="-1"></p>
         <p class="avviso__nota" id="avviso-nota">{{ $signup.note }}</p>
       </form>
     </section>
-    <p class="cenno" aria-hidden="true">scorri</p>
+    <p class="cenno" aria-hidden="true" data-more="{{ T "moreHint" }}">{{ T "scrollHint" }}</p>
   </div>
 <div class="schermo">
   <figure class="moka">

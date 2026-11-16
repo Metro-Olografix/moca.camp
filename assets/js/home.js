@@ -59,6 +59,8 @@
   var anni=[].slice.call(document.querySelectorAll('.righello a'));
   var sezioni=[].slice.call(document.querySelectorAll('.testa__nav a'));
   var cenno=document.querySelector('.cenno');
+  // the hint's two texts come from the template, in the page's language
+  var scrollHint=cenno.textContent, moreHint=cenno.getAttribute('data-more')||scrollHint;
   var finale=document.querySelector('.finale');
   var contatore=document.querySelector('.anno');
   var nome=document.querySelector('.marchio__28');
@@ -271,7 +273,7 @@
       if(a.getAttribute('data-fase')===fase) a.setAttribute('aria-current','true');
       else a.removeAttribute('aria-current');
     });
-    cenno.textContent=fase==='intro' ? 'scorri' : 'continua';
+    cenno.textContent=fase==='intro' ? scrollHint : moreHint;
   }
   function cifreDi(a){ return String(a).split('').map(Number); }
   function limita(n){ return Math.max(0,Math.min(ultimo,n)); }
@@ -468,6 +470,14 @@
   misura();
 })();
 
+/* Language switch on the home page: the other language opens on the same scene (#1994, #2028…), not back at the start.
+ * home.js keeps location.hash in step with the current scene, so the hash is read at click time */
+(function(){
+  [].forEach.call(document.querySelectorAll('.lang-switch a'),function(a){
+    a.addEventListener('click',function(){ if(location.hash) a.hash=location.hash; });
+  });
+})();
+
 /* Updates sign-up. The URL that receives the POST (field "email") is set in hugo.toml, params.signup.endpoint:
  * the template writes it into the form's action attribute, so it works without JavaScript too. While empty, the form sends nothing. */
 (function(){
@@ -478,6 +488,8 @@
   var trappola=modulo.querySelector('.trappola');
   var bottone=modulo.querySelector('button');
   var stato=modulo.querySelector('.avviso__stato');
+  // messages come from the template (data-msg-*), in the page's language; in msg.done, %s stands for the address
+  var msg=modulo.dataset, buttonLabel=bottone.textContent;
   var inviando=false;
   function di(tipo,testo){ if(tipo) modulo.setAttribute('data-stato',tipo); else modulo.removeAttribute('data-stato'); stato.textContent=testo; }
   function sbagliato(testo){ campo.setAttribute('aria-invalid','true'); di('errore',testo); campo.focus(); }
@@ -486,20 +498,20 @@
     e.preventDefault();
     if(inviando || trappola.value) return;
     var mail=campo.value.trim();
-    if(!mail){ sbagliato('Scrivi la tua mail per ricevere gli aggiornamenti.'); return; }
+    if(!mail){ sbagliato(msg.msgEmpty); return; }
     campo.value=mail;
-    if(!campo.checkValidity()){ sbagliato('Questa mail non sembra valida: controlla e riprova.'); return; }
-    if(!ENDPOINT){ di('errore','Le iscrizioni non sono ancora attive. Riprova tra qualche giorno.'); return; }
-    inviando=true; bottone.disabled=true; bottone.textContent='Invio…'; di('','');
+    if(!campo.checkValidity()){ sbagliato(msg.msgInvalid); return; }
+    if(!ENDPOINT){ di('errore',msg.msgClosed); return; }
+    inviando=true; bottone.disabled=true; bottone.textContent=msg.msgSending; di('','');
     var ctl='AbortController' in window ? new AbortController() : null;
     var timer=setTimeout(function(){ if(ctl) ctl.abort(); },ATTESA);
     fetch(ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(modulo),signal:ctl?ctl.signal:undefined})
       .then(function(r){
         if(!r.ok) throw new Error(r.status);
         // la conferma ripete l'indirizzo, così un errore di battitura si vede; il focus la segue perché campo e bottone spariscono
-        di('fatto','Fatto. Scriveremo a '+mail+' quando ci sono novità sul MOCA.'); stato.focus();
+        di('fatto',msg.msgDone.replace('%s',mail)); stato.focus();
       })
-      .catch(function(){ di('errore','Non è stato possibile salvare la mail. Controlla la connessione e riprova.'); campo.focus(); })
-      .then(function(){ clearTimeout(timer); inviando=false; bottone.disabled=false; bottone.textContent='Avvisami'; });
+      .catch(function(){ di('errore',msg.msgFailed); campo.focus(); })
+      .then(function(){ clearTimeout(timer); inviando=false; bottone.disabled=false; bottone.textContent=buttonLabel; });
   });
 })();

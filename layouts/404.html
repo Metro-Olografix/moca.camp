@@ -2,9 +2,9 @@
 {{ partial "header.html" . }}
 <main class="page">
   <p class="page__eyebrow">404</p>
-  <h1 class="page__title">Questa pagina non c'è.</h1>
+  <h1 class="page__title">{{ T "notFoundHeading" }}</h1>
   <div class="prose">
-    <p>Forse l'indirizzo è sbagliato, o la pagina è stata spostata. <a href="{{ "/" | relURL }}">Torna alla pagina del camp</a>.</p>
+    <p>{{ T "notFoundText" }} <a href="{{ site.Home.RelPermalink }}">{{ T "notFoundLink" }}</a>.</p>
   </div>
 </main>
 {{ partial "footer.html" . }}
