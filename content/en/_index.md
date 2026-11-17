@@ -13,6 +13,6 @@ intro:
 signup:
   year: 2028
   title: "See you in 2028, in Abruzzo as always"
-  label: "Leave us your email: we'll write when there's news about 2028"
+  label: "Leave us your email: we'll write as soon as we have news"
   note: "We handle emails with Keila.io, an open-source service, and use them only for MOCA."
 ---

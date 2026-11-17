@@ -3,8 +3,8 @@
 # Text fields have one value per language code (it, en). Link labels come from i18n (key = "kind").
 - year: 1994
   text:
-    it: "L'Italian Crackdown sequestra circa duecento BBS. A Pescara nasce Metro Olografix"
-    en: "The Italian Crackdown seizes some two hundred BBSes. In Pescara, Metro Olografix is born"
+    it: "Italian Crackdown:<br>sequestrate circa 200 BBS<br>A Pescara nasce Metro Olografix"
+    en: "Italian Crackdown:<br>some 200 BBSes seized<br>In Pescara, Metro Olografix is born"
   meta:
     it: "Pescara · l'associazione"
     en: "Pescara · the association"
@@ -25,8 +25,8 @@
 
 - year: 2008
   text:
-    it: "Il campo trova casa nel Parco ex Caserma Di Cocco"
-    en: "The camp finds a home in the Parco ex Caserma Di Cocco"
+    it: "Il campo trova casa nel parco ex Caserma Di Cocco"
+    en: "The camp finds a home in the parco ex Caserma Di Cocco"
   meta:
     it: Pescara
     en: Pescara
@@ -42,8 +42,8 @@
     it: "Terza edizione, stesso parco"
     en: "Third edition, same park"
   meta:
-    it: "Parco ex Caserma Di Cocco · Pescara"
-    en: "Parco ex Caserma Di Cocco · Pescara"
+    it: "parco ex Caserma Di Cocco · Pescara"
+    en: "parco ex Caserma Di Cocco · Pescara"
   photo: foto/2012.webp
   links:
     - kind: linkEditionSite
@@ -53,8 +53,8 @@
 
 - year: 2014
   text:
-    it: "Vent'anni di Metro Olografix: due giorni di incontri, a ingresso libero"
-    en: "Twenty years of Metro Olografix: two days of talks, free entry"
+    it: "Vent'anni di Metro Olografix: due giorni di incontri"
+    en: "Twenty years of Metro Olografix: two days of talks"
   meta:
     it: "6–7 dicembre · il ventennale"
     en: "6–7 December · the twentieth anniversary"
@@ -65,8 +65,8 @@
 
 - year: 2016
   text:
-    it: "Quarta edizione, ancora al Parco ex Caserma Di Cocco"
-    en: "Fourth edition, once again at the Parco ex Caserma Di Cocco"
+    it: "Quarta edizione, ancora al parco ex Caserma Di Cocco"
+    en: "Fourth edition, once again at the parco ex Caserma Di Cocco"
   meta:
     it: Pescara
     en: Pescara
