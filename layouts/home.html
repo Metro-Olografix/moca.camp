@@ -33,7 +33,7 @@
         <ol class="tappe">
           {{- range $stops }}
           <li class="tappa" data-anno="{{ .year }}"{{ with .photo }} data-foto="{{ . | relURL }}"{{ end }}><time datetime="{{ .year }}">{{ .year }}</time>
-            <p class="tappa__testo">{{ index .text $lang }}</p>
+            <p class="tappa__testo">{{ index .text $lang | safeHTML }}</p>
             <p class="tappa__meta">{{ index .meta $lang }}</p>
             {{- with .links }}
             <p class="tappa__foto">{{ range . }}<a href="{{ .url }}">{{ T .kind }} <span aria-hidden="true">↗</span></a>{{ end }}</p>

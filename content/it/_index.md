@@ -13,6 +13,6 @@ intro:
 signup:
   year: 2028
   title: "Ci vediamo nel 2028, in Abruzzo come sempre"
-  label: "Lasciaci la tua mail: ti scriviamo quando ci sono novità sul 2028"
+  label: "Lasciaci la tua mail: ti scriveremo appena avremo novità"
   note: "Le mail le gestiamo con Keila.io, un servizio open source, e le usiamo solo per il MOCA."
 ---
