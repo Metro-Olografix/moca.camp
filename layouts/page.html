@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{ partial "header.html" . }}
+<main class="page">
+  {{- with .Params.eyebrow }}
+  <p class="page__eyebrow">{{ . }}</p>
+  {{- end }}
+  <h1 class="page__title">{{ .Title }}</h1>
+  <div class="prose">
+    {{ .Content }}
+  </div>
+</main>
+{{ partial "footer.html" . }}
+{{ end }}

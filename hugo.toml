@@ -1,0 +1,78 @@
+baseURL = "https://moca.camp/"
+title = "moca//28"
+enableRobotsTXT = true
+# Generated titles (e.g. from the archetype) capitalise only the first word, as Italian does (and plain English sentence case)
+titleCaseStyle = "firstupper"
+
+# Italian at the site root, English under /en/. Each language has its own content directory:
+# a page and its translation share the same path inside content/it and content/en.
+defaultContentLanguage = "it"
+defaultContentLanguageInSubdir = false
+
+# No tags, categories or RSS feeds: the site doesn't use them, and Hugo would otherwise build empty pages
+disableKinds = ["taxonomy", "term", "rss"]
+
+[languages]
+  [languages.it]
+    locale = "it-IT"
+    label = "IT"
+    weight = 1
+    contentDir = "content/it"
+    [languages.it.params]
+      description = "moca//28: l'hacker camp di Metro Olografix, il più antico d'Italia, torna nel 2028. In Abruzzo, come sempre."
+      imageAlt = "moca//28, una moka fatta di punti"
+  [languages.en]
+    locale = "en-US"
+    label = "EN"
+    weight = 2
+    contentDir = "content/en"
+    [languages.en.params]
+      description = "moca//28: Metro Olografix's hacker camp, the oldest in Italy, is back in 2028. In Abruzzo, as always."
+      imageAlt = "moca//28, a moka pot made of dots"
+
+[params]
+  image = "og.jpg"
+  olografix = "https://www.olografix.org/"
+
+  # Updates sign-up form, for every language: a Keila form (app.keila.io, project form settings).
+  # endpoint is the form's public URL; captchaSitekey is the hCaptcha site key from Keila's embed code
+  # (the form has "captcha required" on). Without the form these two values have no meaning.
+  [params.signup]
+    endpoint = "https://app.keila.io/forms/nfrm_y9zL2GRL"
+    captchaSitekey = "a1c5fab7-71df-4ea4-af75-87a3d07c61de"
+
+  # Metro Olografix's social profiles, in display order (the same ones olografix.org lists)
+  [[params.socials]]
+    name = "Instagram"
+    url = "https://www.instagram.com/metroolografix"
+  [[params.socials]]
+    name = "Facebook"
+    url = "https://www.facebook.com/MetroOlografix"
+  [[params.socials]]
+    name = "LinkedIn"
+    url = "https://it.linkedin.com/company/metro-olografix"
+  [[params.socials]]
+    name = "GitHub"
+    url = "https://github.com/Metro-Olografix"
+
+# Header sections. "url" is an anchor of the home page: on the home page the link stays an anchor, which home.js turns
+# into a scene; on every other page it leads to the home page of the same language. The label comes from i18n
+# (key = identifier). "phase" is the home phase in which the link is marked current (the data-fase attribute read by home.js).
+[[menus.main]]
+  identifier = "navCamp"
+  url = "#intro"
+  weight = 10
+  [menus.main.params]
+    phase = "intro"
+[[menus.main]]
+  identifier = "navHistory"
+  url = "#1994"
+  weight = 20
+  [menus.main.params]
+    phase = "storia"
+[[menus.main]]
+  identifier = "navSignup"
+  url = "#2028"
+  weight = 30
+  [menus.main.params]
+    phase = "fine"

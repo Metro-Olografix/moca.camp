@@ -1,0 +1,19 @@
+{{- /* On the home page the links are anchors (#intro, #1994…) that home.js turns into scenes; elsewhere they lead to the
+       home page of the same language. Class names are shared with base.css and home.css. */ -}}
+{{- $isHome := .IsHome -}}
+{{- $home := site.Home.RelPermalink -}}
+{{- $year := site.Home.Params.signup.year -}}
+<header class="testa">
+  <div class="testa__in">
+    <a class="testa__marca firma" href="{{ if $isHome }}#intro{{ else }}{{ $home }}{{ end }}" aria-label="{{ T "homeLinkLabel" }}"><b>moca</b>//28</a>
+    <nav class="testa__nav" aria-label="{{ T "navSections" }}">
+      {{- range site.Menus.main }}
+      <a href="{{ if not $isHome }}{{ $home }}{{ end }}{{ .URL }}"{{ if $isHome }}{{ with .Params.phase }} data-fase="{{ . }}"{{ end }}{{ end }}>{{ T .Identifier }}</a>
+      {{- end }}
+    </nav>
+    <div class="testa__fine">
+      {{ partial "lang-switch.html" . }}
+      <a class="testa__fuori" href="{{ if not $isHome }}{{ $home }}{{ end }}#{{ $year }}">{{ T "headerSignup" }}</a>
+    </div>
+  </div>
+</header>

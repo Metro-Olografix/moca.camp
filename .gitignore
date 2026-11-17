@@ -1,3 +1,8 @@
 .claude/
 .agents/
 .hallmark/
+.impeccable/
+# Hugo
+/public/
+/resources/_gen/
+.hugo_build.lock

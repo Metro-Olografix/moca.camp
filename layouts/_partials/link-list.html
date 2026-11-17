@@ -1,0 +1,15 @@
+{{- /* The camp's and the association's sites, then Metro Olografix's social profiles (params.socials in hugo.toml).
+       Each row: name on the left, the address without its scheme on the right. */ -}}
+{{- $links := slice
+  (dict "name" "moca//28" "url" site.Home.Permalink "external" false)
+  (dict "name" "Metro Olografix" "url" site.Params.olografix "external" true)
+-}}
+{{- range site.Params.socials }}
+{{- $links = $links | append (dict "name" .name "url" .url "external" true) }}
+{{- end }}
+<ul class="link-list">
+  {{- range $links }}
+  {{- $address := strings.TrimSuffix "/" (replaceRE `^https?://(www\.)?` "" .url) }}
+  <li><a href="{{ .url }}"{{ if .external }} rel="noopener"{{ end }}><span class="link-list__name">{{ .name }}{{ if .external }} <span aria-hidden="true">↗</span>{{ end }}</span><span class="link-list__address">{{ $address }}</span></a></li>
+  {{- end }}
+</ul>

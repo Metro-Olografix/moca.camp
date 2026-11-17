@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{ partial "header.html" . }}
+<main class="page">
+  <p class="page__eyebrow">404</p>
+  <h1 class="page__title">{{ T "notFoundHeading" }}</h1>
+  <div class="prose">
+    <p>{{ T "notFoundText" }} <a href="{{ site.Home.RelPermalink }}">{{ T "notFoundLink" }}</a>.</p>
+  </div>
+  {{- /* GitHub Pages only ever serves the root 404.html, whatever the language of the missing address:
+         the page repeats its message in every other language, each linking to its own home page */}}
+  {{- range hugo.Sites }}
+  {{- if ne .Language.Lang site.Language.Lang }}
+  <div class="prose page__translation" lang="{{ .Language.Lang }}">
+    <p><strong>{{ .Language.Translate "notFoundHeading" }}</strong> {{ .Language.Translate "notFoundText" }} <a href="{{ .Home.RelPermalink }}" hreflang="{{ .Language.Lang }}">{{ .Language.Translate "notFoundLink" }}</a>.</p>
+  </div>
+  {{- end }}
+  {{- end }}
+</main>
+{{ partial "footer.html" . }}
+{{ end }}

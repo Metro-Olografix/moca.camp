@@ -1,0 +1,33 @@
+# Interface strings. Page copy lives in content/it, the timeline in data/history.yaml.
+
+# Header and footer
+navCamp = "Camp"
+navHistory = "Storia"
+navSignup = "2028"
+navSections = "Sezioni"
+headerSignup = "Avvisami"
+homeLinkLabel = "moca 28, torna all'inizio"
+footerHomeLabel = "moca 28, pagina del camp"
+language = "Lingua"
+# The language's own name, in that language (read by screen readers on the language switch)
+languageName = "Italiano"
+
+# Home page
+mokaLabel = "Una moka fatta di punti, con il vapore che sale"
+historyLabel = "La storia, anno per anno"
+yearsLabel = "Anni"
+scrollHint = "scorri"
+moreHint = "continua"
+linkEditionSite = "Sito dell'edizione"
+linkPhotos = "Foto"
+linkAnniversaryPhotos = "Foto del ventennale"
+
+# Sign-up form
+formButton = "Avvisami"
+formPlaceholder = "tu@esempio.org"
+
+# 404
+notFoundTitle = "Pagina non trovata"
+notFoundHeading = "Questa pagina non c'è"
+notFoundText = "Forse l'indirizzo è sbagliato, o la pagina è stata spostata."
+notFoundLink = "Torna alla pagina del camp"

@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{- /* Thank-you page after the Keila sign-up. Keila redirects every language to the same URL, so the page shows its own
+       language first, then each translation's text in a smaller, quieter paragraph. The links are language-neutral and listed once. */ -}}
+{{ partial "header.html" . }}
+<main class="page">
+  {{- with .Params.eyebrow }}
+  <p class="page__eyebrow">{{ . }}</p>
+  {{- end }}
+  <h1 class="page__title">{{ .Title }}</h1>
+  <div class="prose">
+    {{ .Content }}
+  </div>
+  {{- /* The translations come before the links: like this page's text, theirs ends by introducing the list */}}
+  {{- range .Translations }}
+  <div class="prose page__aside" lang="{{ .Language.Lang }}">
+    <p><strong>{{ .Title }}</strong> {{ .Plain | htmlUnescape | strings.TrimSpace }}</p>
+  </div>
+  {{- end }}
+  {{ partial "link-list.html" . }}
+</main>
+{{ partial "footer.html" . }}
+{{ end }}

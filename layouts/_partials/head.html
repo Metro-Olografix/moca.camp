@@ -1,0 +1,81 @@
+{{- $is404 := eq .Kind "404" -}}
+{{- $description := .Description | default site.Params.description -}}
+{{- /* Hugo's built-in 404 title is always in English */ -}}
+{{- $pageTitle := cond $is404 (T "notFoundTitle") .Title -}}
+{{- $ogLocale := replace site.Language.Locale "-" "_" -}}
+{{- $title := cond .IsHome .Title (printf "%s · %s" $pageTitle site.Title) -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+{{- /* noindex: the 404, and pages that only make sense after an action (front matter noindex: true, e.g. the thank-you page) */}}
+{{- if or $is404 .Params.noindex }}
+<meta name="robots" content="noindex">
+{{- else }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- /* Every language version of this page, itself included, plus x-default (the Italian one) for everyone else */}}
+{{- if .IsTranslated }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{- end }}
+{{- range .AllTranslations }}{{ if eq .Language.Lang hugo.Sites.Default.Language.Lang }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- end }}{{ end }}
+{{- end }}
+{{- end }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ cond .IsHome site.Title $pageTitle }}">
+<meta property="og:description" content="{{ .Params.ogDescription | default $description }}">
+<meta property="og:locale" content="{{ $ogLocale }}">
+{{- range .Translations }}
+<meta property="og:locale:alternate" content="{{ replace .Language.Locale "-" "_" }}">
+{{- end }}
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ site.Params.image | absURL }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ site.Params.imageAlt }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- /* Real files rather than a data URI: Google only shows a favicon in search results if it can crawl it at a URL */}}
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="48x48">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+<meta name="theme-color" content="#D3EE62">
+<meta name="color-scheme" content="light only">
+<link rel="preload" href="{{ "fonts/archivo-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- /* Only the home page is a scene-based stage: the "js" class switches its rules on, and on other pages it would lock scrolling */}}
+{{- if .IsHome }}
+<script>document.documentElement.className='js'</script>
+{{- end }}
+{{- $sheet := cond .IsHome "css/home.css" "css/page.css" }}
+{{- $css := slice (resources.Get "css/base.css") (resources.Get $sheet) | resources.Concat (printf "css/moca-%s" (path.Base $sheet)) }}
+{{- if hugo.IsProduction }}{{ $css = $css | minify | fingerprint }}{{ end }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}"{{ with $css.Data.Integrity }} integrity="{{ . }}"{{ end }}>
+{{- /* Only in `hugo -e og` (scripts/brand-assets.sh): the home page becomes the bare final poster, settled at once, to be shot as og.jpg */}}
+{{- if and .IsHome (eq hugo.Environment "og") }}
+<style>.testa,.finale,.righello,.cenno{display:none!important}*,*::before,*::after{transition:none!important;animation:none!important}
+.schermo{grid-template-columns:auto auto;justify-content:center;column-gap:72px}.moka svg,.moka canvas{height:64vh!important}.js .marchio{padding-top:0}</style>
+{{- end }}
+{{- /* Structured data: only facts that are true today. No Event until the 2028 dates and venue exist (startDate and location are required) */}}
+{{- if .IsHome }}
+{{- $organizer := dict
+  "@type" "Organization"
+  "name" "Metro Olografix"
+  "url" site.Params.olografix
+  "foundingDate" "1994"
+  "address" (dict "@type" "PostalAddress" "addressLocality" "Pescara" "addressCountry" "IT")
+}}
+{{- $data := dict
+  "@context" "https://schema.org"
+  "@type" "WebSite"
+  "name" site.Title
+  "alternateName" "MOCA, Metro Olografix Camp"
+  "url" site.Home.Permalink
+  "inLanguage" site.Language.Locale
+  "description" site.Params.description
+  "publisher" $organizer
+}}
+<script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>
+{{- end }}

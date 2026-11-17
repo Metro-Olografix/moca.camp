@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ partial "header.html" . }}
+<main class="page">
+  {{- with .Params.eyebrow }}
+  <p class="page__eyebrow">{{ . }}</p>
+  {{- end }}
+  <h1 class="page__title">{{ .Title }}</h1>
+  {{- with .Content }}
+  <div class="prose">
+    {{ . }}
+  </div>
+  {{- end }}
+  {{- with .Pages }}
+  <ul class="page-index">
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }}<p>{{ . }}</p>{{ end }}</li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</main>
+{{ partial "footer.html" . }}
+{{ end }}

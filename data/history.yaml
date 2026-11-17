@@ -1,0 +1,92 @@
+# The home page timeline, one stop per year. Each stop becomes a scene of the story, an anchor (#year)
+# and a dot on the year ruler. "photo" is optional: prepare it as described in assets/css/home.css, above .foto.
+# Text fields have one value per language code (it, en). Link labels come from i18n (key = "kind").
+- year: 1994
+  text:
+    it: "L'Italian Crackdown sequestra circa duecento BBS. A Pescara nasce Metro Olografix"
+    en: "The Italian Crackdown seizes some two hundred BBSes. In Pescara, Metro Olografix is born"
+  meta:
+    it: "Pescara · l'associazione"
+    en: "Pescara · the association"
+
+- year: 2004
+  text:
+    it: "Dieci anni dopo, il primo MOCA"
+    en: "Ten years later, the first MOCA"
+  meta:
+    it: "Stadio ex Gesuiti · Pescara"
+    en: "Stadio ex Gesuiti · Pescara"
+  photo: foto/2004.webp
+  links:
+    - kind: linkEditionSite
+      url: https://moca2004.olografix.org/
+    - kind: linkPhotos
+      url: https://www.olografix.org/photogallery/moca-2004/
+
+- year: 2008
+  text:
+    it: "Il campo trova casa nel Parco ex Caserma Di Cocco"
+    en: "The camp finds a home in the Parco ex Caserma Di Cocco"
+  meta:
+    it: Pescara
+    en: Pescara
+  photo: foto/2008.webp
+  links:
+    - kind: linkEditionSite
+      url: https://moca2008.olografix.org/
+    - kind: linkPhotos
+      url: https://www.olografix.org/photogallery/moca-2008/
+
+- year: 2012
+  text:
+    it: "Terza edizione, stesso parco"
+    en: "Third edition, same park"
+  meta:
+    it: "Parco ex Caserma Di Cocco · Pescara"
+    en: "Parco ex Caserma Di Cocco · Pescara"
+  photo: foto/2012.webp
+  links:
+    - kind: linkEditionSite
+      url: https://moca2012.olografix.org/
+    - kind: linkPhotos
+      url: https://www.olografix.org/photogallery/moca-2012/
+
+- year: 2014
+  text:
+    it: "Vent'anni di Metro Olografix: due giorni di incontri, a ingresso libero"
+    en: "Twenty years of Metro Olografix: two days of talks, free entry"
+  meta:
+    it: "6–7 dicembre · il ventennale"
+    en: "6–7 December · the twentieth anniversary"
+  photo: foto/2014.webp
+  links:
+    - kind: linkAnniversaryPhotos
+      url: https://www.olografix.org/photogallery/mo20-2014/
+
+- year: 2016
+  text:
+    it: "Quarta edizione, ancora al Parco ex Caserma Di Cocco"
+    en: "Fourth edition, once again at the Parco ex Caserma Di Cocco"
+  meta:
+    it: Pescara
+    en: Pescara
+  photo: foto/2016.webp
+  links:
+    - kind: linkEditionSite
+      url: https://moca2016.olografix.org/
+    - kind: linkPhotos
+      url: https://www.olografix.org/photogallery/moca-2016/
+
+- year: 2024
+  text:
+    it: "Back to the r00t. Trent'anni di Metro Olografix, e un MOCA dedicato a manray"
+    en: "Back to the r00t. Thirty years of Metro Olografix, and a MOCA dedicated to manray"
+  meta:
+    it: "13–15 settembre · Camping Torre di Cerrano, Pineto"
+    en: "13–15 September · Camping Torre di Cerrano, Pineto"
+  photo: foto/2024.webp
+  links:
+    - kind: linkEditionSite
+      url: https://moca2024.olografix.org/
+    - kind: linkPhotos
+      url: https://www.olografix.org/photogallery/moca-2024/

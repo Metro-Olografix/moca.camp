@@ -1,0 +1,13 @@
+{{- /* Language switch: always every language, current one marked, so it never changes shape. A language links to this
+       page's translation; when the page has none in that language, to that language's home page. */ -}}
+{{- $page := . -}}
+<ul class="lang-switch" aria-label="{{ T "language" }}">
+  {{- range hugo.Sites }}
+  {{- $lang := .Language.Lang }}
+  {{- $target := .Home }}
+  {{- range $page.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $target = . }}{{ end }}{{ end }}
+  {{- $current := eq $lang $page.Language.Lang }}
+  {{- /* The visible label is the short code (IT, EN); screen readers hear the language's own name, in that language */}}
+  <li><a href="{{ $target.RelPermalink }}" hreflang="{{ $lang }}" lang="{{ $lang }}" aria-label="{{ .Language.Translate "languageName" }}"{{ if $current }} aria-current="true"{{ end }}>{{ .Language.Label }}</a></li>
+  {{- end }}
+</ul>
