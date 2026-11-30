@@ -10,17 +10,11 @@
 {{ partial "header.html" . }}
 <main class="pista">
   <h1 class="sr">moca//{{ $shortYear }}, Metro Olografix Camp {{ $signup.year }}</h1>
-  {{- /* One marker per scene: they are the story's anchors, and --i is the scene index (intro scenes come before the timeline) */}}
-  <span class="segno" id="intro" style="--i:0"></span>
-  {{- range $k, $stop := $stops }}
-  <span class="segno" id="{{ $stop.year }}" style="--i:{{ add (len $intro) $k }}"></span>
-  {{- end }}
-  <span class="segno" id="{{ $signup.year }}" style="--i:{{ $lastScene }}"></span>
 <div class="palco">
   {{- /* Edition photos: static/foto/*.webp are already reduced to dark ink with shadows as transparency (see the comment above .foto in assets/css/home.css) */}}
   <div class="sfondo" aria-hidden="true"></div>
   <div class="racconto">
-    <div class="racconto__in">
+    <div class="racconto__in" id="intro" data-scene="0">
       {{- range $intro }}
       <p class="battuta">{{ with .eyebrow }}<small>{{ . }}</small>{{ end }}{{ .text | safeHTML }}</p>
       {{- end }}
@@ -31,8 +25,8 @@
           {{- end }}
         </div>
         <ol class="tappe">
-          {{- range $stops }}
-          <li class="tappa" data-anno="{{ .year }}"{{ with .photo }} data-foto="{{ . | relURL }}"{{ end }}><time datetime="{{ .year }}">{{ .year }}</time>
+          {{- range $k, $stop := $stops }}
+          <li class="tappa" id="{{ .year }}" data-scene="{{ add (len $intro) $k }}" data-anno="{{ .year }}"{{ with .photo }} data-foto="{{ . | relURL }}"{{ end }}><time datetime="{{ .year }}">{{ .year }}</time>
             <p class="tappa__testo">{{ index .text $lang }}</p>
             <p class="tappa__meta">{{ index .meta $lang }}</p>
             {{- with .links }}
@@ -48,7 +42,7 @@
       {{- end }}
       <a href="#{{ $signup.year }}">{{ $signup.year }}</a>
     </nav>
-    <section class="finale" aria-labelledby="finale-titolo">
+    <section class="finale" id="{{ $signup.year }}" data-scene="{{ $lastScene }}" aria-labelledby="finale-titolo">
       <h2 class="finale__titolo" id="finale-titolo">{{ $signup.title }}</h2>
       {{- /* Keila's embeddable form (keila.io), restyled: a plain POST, no script of ours. Keila needs contact[email],
              the h[url] honeypot (which it checks server side) and the hCaptcha response. The browser validates the address,

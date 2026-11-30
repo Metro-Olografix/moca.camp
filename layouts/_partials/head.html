@@ -45,10 +45,6 @@
 <meta name="theme-color" content="#D3EE62">
 <meta name="color-scheme" content="light only">
 <link rel="preload" href="{{ "fonts/archivo-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-{{- /* Only the home page is a scene-based stage: the "js" class switches its rules on, and on other pages it would lock scrolling */}}
-{{- if .IsHome }}
-<script>document.documentElement.className='js'</script>
-{{- end }}
 {{- $sheet := cond .IsHome "css/home.css" "css/page.css" }}
 {{- $css := slice (resources.Get "css/base.css") (resources.Get $sheet) | resources.Concat (printf "css/moca-%s" (path.Base $sheet)) }}
 {{- if hugo.IsProduction }}{{ $css = $css | minify | fingerprint }}{{ end }}

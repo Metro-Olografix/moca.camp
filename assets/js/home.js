@@ -50,6 +50,8 @@
   var radice=document.documentElement;
   // senza GSAP la pagina torna alla versione senza JavaScript, che si legge tutta
   if(!window.gsap){ radice.className=''; return; }
+  var shortScreen=matchMedia('(max-height: 480px)');
+  radice.classList.add(shortScreen.matches ? 'story-flow' : 'js');
   var battute=[].slice.call(document.querySelectorAll('.battuta'));
   var tappe=[].slice.call(document.querySelectorAll('.tappa'));
   var scene=battute.concat(tappe);            // l'ultimo passo, oltre le scene, è il poster
@@ -312,7 +314,7 @@
     passoOra=i;
     scene.forEach(function(s,j){
       s.classList.toggle('ora', j===i);
-      [].forEach.call(s.querySelectorAll('a'),function(l){ l.tabIndex = j===i ? 0 : -1; });
+      [].forEach.call(s.querySelectorAll('a'),function(l){ l.tabIndex = shortScreen.matches || j===i ? 0 : -1; });
     });
     foto.forEach(function(f,j){ if(Math.abs(j-i)<=1) carica(f); });
     radice.classList.toggle('foto-su', !!foto[i]);
@@ -340,10 +342,11 @@
   function limita(n){ return Math.max(0,Math.min(ultimo,n)); }
   // ogni segno della pista è un'ancora: #intro, #1994 … #2028. Aprendo la pagina con un'ancora si parte da quella scena
   var ancore={};
-  [].forEach.call(document.querySelectorAll('.segno'),function(s){ ancore[s.id]=parseInt(s.style.getPropertyValue('--i'),10); });
+  [].forEach.call(document.querySelectorAll('[data-scene]'),function(s){ ancore[s.id]=parseInt(s.dataset.scene,10); });
   function scenaDi(hash){ var k=(hash||'').slice(1); return Object.prototype.hasOwnProperty.call(ancore,k) ? ancore[k] : -1; }
   if('scrollRestoration' in history) history.scrollRestoration='manual';
   meta=Math.max(0,scenaDi(location.hash));
+  radice.classList.toggle('direct-signup',meta===ultimo);
 
   /* La timeline tiene il contesto che accompagna le scene: contatore, foto, comparsa della cronaca, colore del fondo, punti della moka.
    * Non è legata allo scorrimento: un gesto la porta da un passo al successivo in D secondi a velocità costante, quindi le curve
@@ -410,6 +413,10 @@
     n=limita(n);
     fermaSalto();
     if(guida) guida.kill();
+    radice.classList.toggle('direct-signup', !!salto && n===ultimo);
+    if(fermo.matches || (salto && n===ultimo)){
+      meta=n; tl.time(n); aggiorna(n); indirizzo(); return;
+    }
     if(salto && Math.abs(n-tl.time())>1.01){ salta(n); return; }
     meta=n;
     var da=tl.time(), strada=Math.abs(n-da);
@@ -431,7 +438,7 @@
    * se continua a spingere senza smorzarsi, come una rotella girata a lungo, avanza ancora, una scena per passaggio */
   var R={t:-1e4, verso:0, a:0, somma:0, picco:0, fatto:false, quando:-1e4};
   window.addEventListener('wheel',function(e){
-    if(e.ctrlKey) return;   // pizzico sul trackpad: è lo zoom del browser
+    if(shortScreen.matches || e.ctrlKey) return;   // pizzico sul trackpad: è lo zoom del browser
     e.preventDefault();
     var k=e.deltaMode===1 ? 16 : e.deltaMode===2 ? window.innerHeight : 1, dy=e.deltaY*k;
     if(!dy || Math.abs(e.deltaX*k)>Math.abs(dy)) return;
@@ -447,7 +454,7 @@
 
   // Tastiera: frecce, pagina su e giù e spazio cambiano scena, Inizio e Fine vanno ai due capi. Nei campi del modulo i tasti restano al campo
   document.addEventListener('keydown',function(e){
-    if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    if(shortScreen.matches || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     var el=e.target, tag=el && el.tagName;
     if(el && (el.isContentEditable || tag==='INPUT' || tag==='TEXTAREA' || tag==='SELECT' || tag==='BUTTON')) return;
     var k=e.key, v=0;
@@ -489,9 +496,9 @@
     vai(meta,'power3.out');
   }
   document.addEventListener('touchstart',function(e){
-    if(e.touches.length!==1){ rilascia(true); return; }
+    if(shortScreen.matches || e.touches.length!==1){ rilascia(true); return; }
     var p=e.touches[0];
-    T={x:p.clientX, y:p.clientY, dy:0, attivo:false, segui:!inMovimento(), campioni:[[e.timeStamp,p.clientY]]};
+    T={x:p.clientX, y:p.clientY, dy:0, attivo:false, segui:!fermo.matches && !inMovimento(), campioni:[[e.timeStamp,p.clientY]]};
   },{passive:true});
   document.addEventListener('touchmove',function(e){
     if(!T) return;
@@ -512,13 +519,25 @@
   // Anni, sezioni e Avvisami: un link porta dritto alla sua scena (un salto, se è lontana)
   [].forEach.call(document.querySelectorAll('a[href^="#"]'),function(a){
     var n=scenaDi(a.hash); if(n<0) return;
-    a.addEventListener('click',function(e){ e.preventDefault(); vai(n,null,true); });
+    a.addEventListener('click',function(e){ if(shortScreen.matches) return; e.preventDefault(); vai(n,null,true); });
   });
   window.addEventListener('hashchange',function(){ var n=scenaDi(location.hash); if(n>=0 && n!==meta) vai(n,null,true); });
   // il blocco finale è sempre raggiungibile: quando riceve il focus fuori dal finale, il racconto salta fino in fondo
-  finale.addEventListener('focusin',function(){ if(meta!==ultimo) vai(ultimo,null,true); });
+  finale.addEventListener('focusin',function(){ if(!shortScreen.matches && meta!==ultimo) vai(ultimo,null,true); });
   // sul telefono la tastiera del campo mail può spostare la pagina, che non ha altro da scorrere: chiusa la tastiera, torna a posto
-  finale.addEventListener('focusout',function(){ setTimeout(function(){ if(window.scrollY) window.scrollTo(0,0); },120); });
+  finale.addEventListener('focusout',function(){ setTimeout(function(){ if(!shortScreen.matches && window.scrollY) window.scrollTo(0,0); },120); });
+  function syncLayout(){
+    radice.classList.toggle('story-flow',shortScreen.matches);
+    radice.classList.toggle('js',!shortScreen.matches);
+    passoOra=-1;
+    meta=Math.max(0,scenaDi(location.hash));
+    tl.time(meta); aggiorna(meta);
+    if(shortScreen.matches){
+      var target=document.getElementById(location.hash.slice(1));
+      if(target) target.scrollIntoView();
+    }else window.scrollTo(0,0);
+  }
+  shortScreen.addEventListener('change',syncLayout);
   // il volo del contatore verso il marchio dipende dalle misure: se la finestra cambia durante il finale, si rimisura
   var rimisura;
   window.addEventListener('resize',function(){
